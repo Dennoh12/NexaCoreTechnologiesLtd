@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply font-sans text-nexatext bg-background;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-accent transition-colors duration-200;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center gap-2 px-6 py-3 bg-white text-primary border border-primary font-semibold rounded-lg hover:bg-primary hover:text-white transition-colors duration-200;
+    }
+    .btn-sm {
+        @apply px-4 py-2 text-sm;
+    }
+    .btn-danger {
+        @apply inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors duration-200;
+    }
+    .card {
+        @apply bg-white rounded-xl border border-slate-100 p-6;
+    }
+    .input {
+        @apply w-full rounded-lg border-slate-300 text-nexatext focus:ring-2 focus:ring-primary focus:border-primary;
+    }
+    .label {
+        @apply block text-sm font-medium text-nexatext mb-1;
+    }
+    .badge-pending     { @apply px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded-full; }
+    .badge-in_progress { @apply px-2 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded-full; }
+    .badge-review      { @apply px-2 py-1 text-xs font-semibold bg-purple-100 text-purple-800 rounded-full; }
+    .badge-completed   { @apply px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded-full; }
+    .badge-cancelled   { @apply px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded-full; }
+    .badge-unpaid      { @apply px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded-full; }
+    .badge-paid        { @apply px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded-full; }
+    .badge-overdue     { @apply px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded-full; }
+    .sidebar-link {
+        @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 hover:bg-primary hover:text-white transition-colors duration-200 font-medium;
+    }
+    .sidebar-link.active {
+        @apply bg-primary text-white;
+    }
+    .stat-card {
+        @apply card flex items-center gap-4;
+    }
+    .stat-icon {
+        @apply w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0;
+    }
+    .table-th {
+        @apply px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider bg-slate-50;
+    }
+    .table-td {
+        @apply px-4 py-3 text-sm text-nexatext;
+    }
+    .section-title {
+        @apply text-3xl font-bold text-dark;
+    }
+    .section-subtitle {
+        @apply text-muted mt-2 text-lg;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Chat bubble */
+.chat-bubble-right {
+    @apply bg-primary text-white rounded-2xl rounded-tr-sm px-4 py-3 max-w-xs lg:max-w-md;
+}
+.chat-bubble-left {
+    @apply bg-white border border-slate-200 text-nexatext rounded-2xl rounded-tl-sm px-4 py-3 max-w-xs lg:max-w-md;
+}
+
+/* Progress bar */
+.progress-bar {
+    @apply h-2 bg-slate-200 rounded-full overflow-hidden;
+}
+.progress-fill {
+    @apply h-full bg-primary rounded-full transition-all duration-500;
+}
