@@ -23,14 +23,6 @@
 
             {{-- Left: Copy --}}
             <div class="pt-8 lg:pt-0">
-                <div class="inline-flex items-center gap-2 bg-white/8 border border-white/15 rounded-full px-4 py-2 mb-7">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
-                    </span>
-                    <span class="text-white/75 text-sm font-medium tracking-wide">Kenya's Premier IT Solutions Company</span>
-                </div>
-
                 <h1 class="text-5xl sm:text-6xl lg:text-[4.25rem] xl:text-[5rem] font-extrabold text-white leading-[1.08] tracking-tight mb-6">
                     Empowering<br>
                     Businesses<br>

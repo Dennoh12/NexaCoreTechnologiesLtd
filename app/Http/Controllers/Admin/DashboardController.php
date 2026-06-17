@@ -26,10 +26,10 @@ class DashboardController extends Controller
         $recentQuotes = Quote::latest()->take(5)->get();
 
         $monthlyRevenue = Invoice::where('status', 'paid')
-            ->selectRaw("CAST(strftime('%m', paid_at) AS INTEGER) as month, SUM(total) as total")
-            ->whereRaw("strftime('%Y', paid_at) = ?", [now()->year])
-            ->groupByRaw("strftime('%m', paid_at)")
-            ->orderByRaw("strftime('%m', paid_at)")
+            ->selectRaw("MONTH(paid_at) as month, SUM(total) as total")
+            ->whereRaw("YEAR(paid_at) = ?", [now()->year])
+            ->groupByRaw("MONTH(paid_at)")
+            ->orderByRaw("MONTH(paid_at)")
             ->get()
             ->keyBy('month');
 
