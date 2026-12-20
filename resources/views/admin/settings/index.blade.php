@@ -7,10 +7,10 @@
 
 <div class="max-w-3xl" x-data="{ tab: 'general' }">
     {{-- Tab Nav --}}
-    <div class="flex border-b border-slate-200 mb-6 gap-1">
+    <div class="flex border-b border-slate-200 mb-6 gap-1 overflow-x-auto [scrollbar-width:none]">
         @foreach(['general' => 'General', 'contact' => 'Contact', 'social' => 'Social Media', 'email' => 'Email', 'payments' => 'Payments'] as $key => $label)
         <button type="button" x-on:click="tab = '{{ $key }}'"
-                class="px-4 py-2 text-sm font-medium rounded-t-lg transition-colors"
+                class="shrink-0 whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t-lg transition-colors"
                 :class="tab === '{{ $key }}' ? 'text-primary border-b-2 border-primary' : 'text-muted hover:text-dark'">
             {{ $label }}
         </button>

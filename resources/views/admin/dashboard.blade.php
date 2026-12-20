@@ -64,15 +64,15 @@
 
 <div class="grid lg:grid-cols-3 gap-6 mb-6">
     {{-- Revenue Chart --}}
-    <div class="lg:col-span-2 card">
+    <div class="lg:col-span-2 card min-w-0">
         <h3 class="font-semibold text-dark mb-4">Monthly Revenue — {{ date('Y') }}</h3>
-        <canvas id="revenueChart" height="100"></canvas>
+        <div class="relative h-64 sm:h-72"><canvas id="revenueChart"></canvas></div>
     </div>
 
     {{-- Project Status --}}
-    <div class="card">
+    <div class="card min-w-0">
         <h3 class="font-semibold text-dark mb-4">Project Status</h3>
-        <canvas id="statusChart" height="180"></canvas>
+        <div class="relative h-56"><canvas id="statusChart"></canvas></div>
         <div class="mt-3 space-y-1">
             @foreach($projectStatuses as $status => $count)
             <div class="flex justify-between text-sm">
@@ -86,7 +86,7 @@
 
 <div class="grid lg:grid-cols-2 gap-6">
     {{-- Recent Quotes --}}
-    <div class="card">
+    <div class="card min-w-0">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-semibold text-dark">Latest Quotes</h3>
             <a href="{{ route('admin.quotes.index') }}" class="text-sm text-primary hover:underline">View All</a>
@@ -118,7 +118,7 @@
     </div>
 
     {{-- Recent Activity --}}
-    <div class="card">
+    <div class="card min-w-0">
         <h3 class="font-semibold text-dark mb-4">Recent Activity</h3>
         @if($recentActivity->count() > 0)
         <div class="space-y-3">
@@ -143,6 +143,7 @@
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const revenueData = @json($revenueData);
 
+document.addEventListener('DOMContentLoaded', () => {
 new Chart(document.getElementById('revenueChart'), {
     type: 'bar',
     data: {
@@ -156,6 +157,7 @@ new Chart(document.getElementById('revenueChart'), {
     },
     options: {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
             y: {
@@ -185,9 +187,11 @@ new Chart(document.getElementById('statusChart'), {
     },
     options: {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } },
         cutout: '65%',
     }
+});
 });
 </script>
 @endpush

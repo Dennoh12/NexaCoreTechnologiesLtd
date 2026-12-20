@@ -43,11 +43,11 @@ class Invoice extends Model
     public function getStatusBadgeAttribute(): string
     {
         return match($this->status) {
-            'unpaid'    => '<span class="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded-full">Unpaid</span>',
-            'paid'      => '<span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded-full">Paid</span>',
-            'overdue'   => '<span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded-full">Overdue</span>',
-            'cancelled' => '<span class="px-2 py-1 text-xs font-semibold bg-gray-100 text-gray-800 rounded-full">Cancelled</span>',
-            default     => '<span class="px-2 py-1 text-xs font-semibold bg-gray-100 text-gray-800 rounded-full">Unknown</span>',
+            'unpaid'    => '<span class="badge-yellow">Unpaid</span>',
+            'paid'      => '<span class="badge-green">Paid</span>',
+            'overdue'   => '<span class="badge-red">Overdue</span>',
+            'cancelled' => '<span class="badge-gray">Cancelled</span>',
+            default     => '<span class="badge-gray">Unknown</span>',
         };
     }
 

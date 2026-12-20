@@ -21,6 +21,9 @@ class MpesaService
         $this->shortcode      = config('mpesa.shortcode');
         $this->passkey        = config('mpesa.passkey');
         $this->callbackUrl    = config('mpesa.callback_url');
+        if ($secret = config('mpesa.callback_secret')) {
+            $this->callbackUrl .= (str_contains($this->callbackUrl, '?') ? '&' : '?') . 'token=' . urlencode($secret);
+        }
         $this->baseUrl        = config('mpesa.environment') === 'production'
             ? 'https://api.safaricom.co.ke'
             : 'https://sandbox.safaricom.co.ke';

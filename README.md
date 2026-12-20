@@ -1,58 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NexaCore Technologies Ltd
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Company website and client portal built on Laravel 13 (PHP 8.4), Blade, Tailwind and Alpine.
 
-## About Laravel
+- **Public site:** services, portfolio, blog with moderated comments, contact form and quote requests.
+- **Client portal:** projects, documents, invoices with M-Pesa STK Push payment, and real-time chat.
+- **Admin panel:** clients, projects, invoices (PDF + email), quotes, contact inbox, blog, portfolio, team, settings.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Local development
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed      # admin: ADMIN_EMAIL / ADMIN_PASSWORD (default Admin@123!)
+php artisan storage:link
+composer run dev                # serves the app, queue worker and Vite together
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Run the tests with `php artisan test`.
 
-## Contributing
+## Deploying to production
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Environment
 
-## Code of Conduct
+Copy `.env.example` to `.env` on the server, then set:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Setting | Value |
+| --- | --- |
+| `APP_ENV` / `APP_DEBUG` | `production` / `false` |
+| `APP_URL` | `https://your-domain` (HTTPS is required by M-Pesa) |
+| `LOG_LEVEL` | `error` |
+| `DB_*` | Production MySQL credentials |
+| `MAIL_*` | Real SMTP credentials (for Gmail, use an app password) |
+| `PUSHER_*` | Keys from a Pusher Channels app, for live chat |
+| `MPESA_*` | Live Daraja keys, `MPESA_ENVIRONMENT=production`, and a random `MPESA_CALLBACK_SECRET` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | The first admin account |
 
-## Security Vulnerabilities
+### 2. Install and build
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan key:generate          # first deploy only
+php artisan migrate --force
+php artisan db:seed --force       # first deploy only; run before caching config
+php artisan storage:link
+php artisan optimize              # caches config, routes, views and events
+```
 
-## License
+After any `.env` change, run `php artisan optimize` again. Cached config ignores the `.env` file.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Point the web server's document root at `public/`. Make `storage/` and `bootstrap/cache/` writable by the web server user.
+
+### 3. Queue worker (required)
+
+Emails, invoice PDFs and chat broadcasts are sent via the queue. Without a worker, nothing gets sent.
+
+Example Supervisor config, saved as `/etc/supervisor/conf.d/nexacore-worker.conf`:
+
+```ini
+[program:nexacore-worker]
+command=php /var/www/nexacore/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+autostart=true
+autorestart=true
+user=www-data
+numprocs=1
+redirect_stderr=true
+stdout_logfile=/var/www/nexacore/storage/logs/worker.log
+stopwaitsecs=3600
+```
+
+After each deploy, run `php artisan queue:restart` so the workers load the new code.
+
+On shared hosting without Supervisor, use this cron entry instead:
+`* * * * * php /path/to/artisan queue:work --stop-when-empty`
+
+### 4. Scheduler
+
+```
+* * * * * cd /var/www/nexacore && php artisan schedule:run >> /dev/null 2>&1
+```
+
+### 5. M-Pesa
+
+- The callback URL is `MPESA_CALLBACK_URL`, which defaults to `${APP_URL}/api/mpesa/callback`. The app appends `?token=MPESA_CALLBACK_SECRET` to it automatically, and any callback without the correct token is rejected.
+- A callback marks an invoice paid only when the amount paid covers the invoice total. Repeated callbacks are ignored.
+- Test end to end in sandbox before switching `MPESA_ENVIRONMENT` to `production`.
+
+### 6. Final checks
+
+- `robots.txt` and the sitemap (`/sitemap.xml`) assume the domain `nexacoretech.co.ke`. Update `public/robots.txt` if yours is different.
+- Log in as admin, open **Settings** and fill in the contact details and social links.
+- The **Maintenance mode** toggle in Settings shows visitors a 503 page. Admins can still use the whole site, and `/login` stays reachable.
+- Uploaded documents and chat attachments are stored privately in `storage/app/private`. Include that folder in your backups along with the database.

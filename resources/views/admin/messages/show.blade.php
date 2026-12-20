@@ -42,14 +42,18 @@
         </div>
 
         {{-- Messages --}}
-        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3"
+             data-channel="{{ \App\Models\Message::channelFor(auth()->id(), $client->id) }}"
+             data-user-id="{{ auth()->id() }}"
+             data-avatar="{{ $client->profile_photo_url }}"
+             data-mark-read-url="{{ route('admin.messages.markRead') }}">
             @foreach($messages as $msg)
             @if($msg->sender_id === auth()->id())
             <div class="flex justify-end">
                 <div class="chat-bubble-right">
                     <p class="text-sm">{{ $msg->body }}</p>
                     @if($msg->file_path)
-                    <a href="{{ Storage::url($msg->file_path) }}" target="_blank" class="text-xs underline opacity-80 block mt-1">📎 {{ $msg->file_name }}</a>
+                    <a href="{{ $msg->attachment_url }}" class="text-xs underline opacity-80 block mt-1">📎 {{ $msg->file_name }}</a>
                     @endif
                     <p class="text-xs opacity-70 mt-1">{{ $msg->created_at->format('H:i') }}</p>
                 </div>
@@ -60,7 +64,7 @@
                 <div class="chat-bubble-left">
                     <p class="text-sm">{{ $msg->body }}</p>
                     @if($msg->file_path)
-                    <a href="{{ Storage::url($msg->file_path) }}" target="_blank" class="text-xs underline opacity-80 block mt-1">📎 {{ $msg->file_name }}</a>
+                    <a href="{{ $msg->attachment_url }}" class="text-xs underline opacity-80 block mt-1">📎 {{ $msg->file_name }}</a>
                     @endif
                     <p class="text-xs opacity-70 mt-1">{{ $msg->created_at->format('H:i') }}</p>
                 </div>
@@ -75,7 +79,7 @@
                 @csrf
                 <input type="hidden" name="receiver_id" value="{{ $client->id }}">
                 <div class="flex-1">
-                    <textarea name="body" rows="2" placeholder="Type a message..." class="input resize-none" required></textarea>
+                    <textarea name="body" rows="2" placeholder="Type a message..." class="input resize-none"></textarea>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label class="cursor-pointer text-muted hover:text-primary">
@@ -93,8 +97,7 @@
 
 @push('scripts')
 <script>
-const chat = document.getElementById('chat-messages');
-if (chat) chat.scrollTop = chat.scrollHeight;
+document.addEventListener('DOMContentLoaded', () => window.initChat(document.getElementById('chat-messages')));
 </script>
 @endpush
 

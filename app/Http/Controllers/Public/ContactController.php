@@ -33,7 +33,8 @@ class ContactController extends Controller
         app(NotificationService::class)->notifyAdmin(
             'New Contact Message',
             "{$contact->name} sent a contact message.",
-            'general'
+            'general',
+            route('admin.contact-messages.show', $contact)
         );
 
         return back()->with('success', 'Your message has been sent! We\'ll get back to you within 24 hours.');

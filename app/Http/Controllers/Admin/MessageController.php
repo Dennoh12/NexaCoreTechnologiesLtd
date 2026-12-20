@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Events\MessageSent;
 use App\Models\Message;
 use App\Models\User;
 use App\Services\NotificationService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MessageController extends Controller
 {
@@ -91,9 +93,9 @@ class MessageController extends Controller
     public function store(Request $request, NotificationService $notifications)
     {
         $request->validate([
-            'receiver_id' => 'required|exists:users,id',
-            'body'        => 'nullable|string|max:5000',
-            'file'        => 'nullable|file|max:10240',
+            'receiver_id' => ['required', Rule::exists('users', 'id')->where('role', 'client')],
+            'body'        => 'nullable|required_without:file|string|max:5000',
+            'file'        => 'nullable|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,png,jpg,jpeg,zip',
         ]);
 
         $data = [
@@ -103,12 +105,19 @@ class MessageController extends Controller
         ];
 
         if ($request->hasFile('file')) {
-            $path              = $request->file('file')->store('messages', 'public');
+            $path              = $request->file('file')->store('messages', 'local');
             $data['file_path'] = $path;
             $data['file_name'] = $request->file('file')->getClientOriginalName();
         }
 
-        Message::create($data);
+        $message = Message::create($data);
+
+        try {
+            broadcast(new MessageSent($message));
+        } catch (\Throwable $e) {
+            // Real-time delivery is best-effort; the message is already saved
+            report($e);
+        }
 
         $notifications->notifyClientMessage($request->receiver_id, auth()->user()->name);
 

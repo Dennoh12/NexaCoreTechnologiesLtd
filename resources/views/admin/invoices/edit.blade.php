@@ -51,11 +51,11 @@
                 <label class="label">Line Items</label>
                 <div class="space-y-2 mb-2">
                     <template x-for="(item, index) in items" :key="index">
-                        <div class="flex gap-2 items-center">
-                            <input type="text" x-bind:name="`items[${index}][description]`" x-model="item.description" placeholder="Description" class="input flex-1" required>
-                            <input type="number" x-bind:name="`items[${index}][quantity]`" x-model.number="item.quantity" class="input w-20" min="1" x-on:input="calcTotal()">
-                            <input type="number" x-bind:name="`items[${index}][unit_price]`" x-model.number="item.unit_price" class="input w-36" step="0.01" x-on:input="calcTotal()">
-                            <span class="text-sm font-medium text-dark w-28 text-right" x-text="'KES ' + (item.quantity * item.unit_price).toLocaleString()"></span>
+                        <div class="flex flex-wrap sm:flex-nowrap gap-2 items-center">
+                            <input type="text" x-bind:name="`items[${index}][description]`" x-model="item.description" placeholder="Description" class="input w-full sm:w-auto sm:flex-1 min-w-0" required>
+                            <input type="number" x-bind:name="`items[${index}][quantity]`" x-model.number="item.quantity" class="input w-20 shrink-0" min="1" x-on:input="calcTotal()">
+                            <input type="number" x-bind:name="`items[${index}][unit_price]`" x-model.number="item.unit_price" class="input flex-1 sm:flex-none sm:w-36 min-w-0" step="0.01" x-on:input="calcTotal()">
+                            <span class="text-sm font-medium text-dark shrink-0 sm:w-28 text-right" x-text="'KES ' + (item.quantity * item.unit_price).toLocaleString()"></span>
                             <button type="button" x-on:click="removeItem(index)" class="text-muted hover:text-red-500">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>

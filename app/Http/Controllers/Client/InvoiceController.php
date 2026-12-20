@@ -38,12 +38,14 @@ class InvoiceController extends Controller
         abort_unless($invoice->status === 'unpaid' || $invoice->status === 'overdue', 422);
 
         $request->validate([
-            'phone' => 'required|string|max:20',
+            'phone' => ['required', 'string', 'regex:/^(?:\+?254|0)[17]\d{8}$/'],
+        ], [
+            'phone.regex' => 'Enter a valid Safaricom number, e.g. 0712345678.',
         ]);
 
         $result = $mpesa->stkPush(
             $request->phone,
-            $invoice->total_amount,
+            (float) $invoice->total,
             $invoice->invoice_number,
             'Invoice Payment - ' . config('app.name')
         );
@@ -52,7 +54,7 @@ class InvoiceController extends Controller
             Payment::create([
                 'invoice_id'          => $invoice->id,
                 'phone'               => $request->phone,
-                'amount'              => $invoice->total_amount,
+                'amount'              => $invoice->total,
                 'checkout_request_id' => $result['checkout_request_id'],
                 'status'              => 'pending',
             ]);

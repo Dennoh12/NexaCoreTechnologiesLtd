@@ -14,7 +14,7 @@
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search by name or email..." class="input flex-1 min-w-48">
         <select name="status" class="input w-44">
             <option value="">All Statuses</option>
-            @foreach(['new','reviewing','quoted','accepted','declined'] as $s)
+            @foreach(['new','reviewed','converted','rejected'] as $s)
             <option value="{{ $s }}" {{ request('status') === $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>
             @endforeach
         </select>
@@ -44,8 +44,8 @@
                 <tr class="hover:bg-slate-50/50 {{ $quote->status === 'new' ? 'font-medium' : '' }}">
                     <td class="table-td">
                         <p class="font-medium text-dark text-sm">{{ $quote->name }}</p>
-                        @if($quote->company)
-                        <p class="text-xs text-muted">{{ $quote->company }}</p>
+                        @if($quote->company_name)
+                        <p class="text-xs text-muted">{{ $quote->company_name }}</p>
                         @endif
                     </td>
                     <td class="table-td text-sm">{{ $quote->email }}</td>

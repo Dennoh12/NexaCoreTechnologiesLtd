@@ -10,7 +10,7 @@
         Back to Quotes
     </a>
     <div class="flex items-center gap-2">
-        <form method="POST" action="{{ route('admin.quotes.updateStatus', $quote) }}">
+        <form method="POST" action="{{ route('admin.quotes.status', $quote) }}">
             @csrf @method('PUT')
             <select name="status" onchange="this.form.submit()" class="input text-sm py-1.5">
                 @foreach(['new','reviewed','converted','rejected'] as $s)
@@ -33,8 +33,8 @@
                 <div>
                     <h2 class="text-xl font-bold text-dark">{{ $quote->name }}</h2>
                     <p class="text-sm text-muted">{{ $quote->email }} {{ $quote->phone ? '• '.$quote->phone : '' }}</p>
-                    @if($quote->company)
-                    <p class="text-sm text-muted">{{ $quote->company }}</p>
+                    @if($quote->company_name)
+                    <p class="text-sm text-muted">{{ $quote->company_name }}</p>
                     @endif
                 </div>
                 {!! $quote->status_badge !!}
@@ -45,7 +45,7 @@
                     <p class="text-xs text-muted uppercase tracking-wide mb-2">Requested Services</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach($quote->services as $service)
-                        <span class="badge-blue text-xs">{{ $service }}</span>
+                        <span class="px-2 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded-full">{{ $service }}</span>
                         @endforeach
                     </div>
                 </div>
@@ -89,7 +89,7 @@
         <div class="card">
             <h3 class="font-semibold text-dark mb-4">Quick Actions</h3>
             <div class="space-y-2">
-                <a href="{{ route('admin.clients.create') }}?name={{ urlencode($quote->name) }}&email={{ urlencode($quote->email) }}&phone={{ urlencode($quote->phone) }}&company={{ urlencode($quote->company) }}"
+                <a href="{{ route('admin.clients.create') }}?name={{ urlencode($quote->name) }}&email={{ urlencode($quote->email) }}&phone={{ urlencode($quote->phone) }}&company={{ urlencode($quote->company_name) }}"
                    class="flex items-center gap-2 p-3 rounded-lg hover:bg-slate-50 text-sm text-nexatext transition-colors">
                     <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
                     Convert to Client

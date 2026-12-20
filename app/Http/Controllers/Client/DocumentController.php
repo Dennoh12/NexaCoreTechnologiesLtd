@@ -25,7 +25,7 @@ class DocumentController extends Controller
         ]);
 
         $file = $request->file('file');
-        $path = $file->store('documents/' . auth()->id(), 'public');
+        $path = $file->store('documents/' . auth()->id(), 'local');
 
         Document::create([
             'user_id'    => auth()->id(),
@@ -42,13 +42,13 @@ class DocumentController extends Controller
     public function download(Document $document)
     {
         abort_unless($document->user_id === auth()->id(), 403);
-        return Storage::disk('public')->download($document->file_path, $document->name);
+        return $document->storageDisk()->download($document->file_path, $document->name);
     }
 
     public function destroy(Document $document)
     {
         abort_unless($document->user_id === auth()->id(), 403);
-        Storage::disk('public')->delete($document->file_path);
+        $document->storageDisk()->delete($document->file_path);
         $document->delete();
         return back()->with('success', 'Document deleted.');
     }

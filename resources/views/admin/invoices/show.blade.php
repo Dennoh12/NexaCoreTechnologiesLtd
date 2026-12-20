@@ -15,9 +15,13 @@
             Download PDF
         </a>
         <a href="{{ route('admin.invoices.edit', $invoice) }}" class="btn-secondary btn-sm">Edit</a>
+        <form method="POST" action="{{ route('admin.invoices.send', $invoice) }}">
+            @csrf
+            <button type="submit" class="btn-secondary btn-sm" data-confirm="Email this invoice to {{ $invoice->client->email }}?">Send to Client</button>
+        </form>
         @if($invoice->status !== 'paid')
         <form method="POST" action="{{ route('admin.invoices.markPaid', $invoice) }}">
-            @csrf @method('PATCH')
+            @csrf @method('PUT')
             <button type="submit" class="btn-primary btn-sm">Mark as Paid</button>
         </form>
         @endif

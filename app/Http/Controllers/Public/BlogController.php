@@ -64,7 +64,14 @@ class BlogController extends Controller
             'body'  => 'required|string|max:1000',
         ]);
 
-        $post->allComments()->create($validated);
+        $comment = $post->allComments()->create($validated);
+
+        app(\App\Services\NotificationService::class)->notifyAdmin(
+            'New Blog Comment',
+            "{$comment->name} commented on \"{$post->title}\" and is awaiting approval.",
+            'general',
+            route('admin.blog-comments.index')
+        );
 
         return back()->with('success', 'Your comment has been submitted and is awaiting approval. Thank you!');
     }

@@ -1,9 +1,11 @@
 import './bootstrap';
 import Alpine from 'alpinejs';
 import Chart from 'chart.js/auto';
+import { initChat } from './chat';
 
 window.Alpine = Alpine;
 window.Chart  = Chart;
+window.initChat = initChat;
 
 Alpine.start();
 

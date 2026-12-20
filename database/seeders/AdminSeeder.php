@@ -5,21 +5,37 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::firstOrCreate(
-            ['email' => 'admin@nexacoretech.co.ke'],
+        $production = app()->isProduction();
+
+        // In production, never fall back to a known password
+        $password = env('ADMIN_PASSWORD') ?: ($production ? Str::password(20) : 'Admin@123!');
+
+        $admin = User::firstOrCreate(
+            ['email' => env('ADMIN_EMAIL', 'admin@nexacoretech.co.ke')],
             [
-                'name'              => 'Admin User',
-                'password'          => Hash::make('Admin@123!'),
+                'name'              => env('ADMIN_NAME', 'Admin User'),
+                'password'          => Hash::make($password),
                 'role'              => 'admin',
                 'is_active'         => true,
                 'email_verified_at' => now(),
             ]
         );
+
+        if ($admin->wasRecentlyCreated && $production && !env('ADMIN_PASSWORD')) {
+            $this->command?->warn("Admin created: {$admin->email} / {$password}");
+            $this->command?->warn('Save this password now — it will not be shown again.');
+        }
+
+        // Demo client is for local development only
+        if ($production) {
+            return;
+        }
 
         User::firstOrCreate(
             ['email' => 'client@nexacoretech.co.ke'],

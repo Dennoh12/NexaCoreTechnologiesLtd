@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\InvoiceMail;
 use App\Models\Invoice;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\InvoiceService;
 use App\Services\NotificationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class InvoiceController extends Controller
 {
@@ -127,7 +129,7 @@ class InvoiceController extends Controller
     public function markPaid(Invoice $invoice, NotificationService $notifications)
     {
         $invoice->update(['status' => 'paid', 'paid_at' => now()]);
-        $notifications->notifyInvoicePaid($invoice->client_id, $invoice->invoice_number, auth()->user()->name);
+        $notifications->notifyInvoicePaid($invoice->id, $invoice->invoice_number, $invoice->client->name);
         return back()->with('success', 'Invoice marked as paid.');
     }
 
@@ -140,7 +142,9 @@ class InvoiceController extends Controller
     public function sendToClient(Invoice $invoice, NotificationService $notifications)
     {
         $notifications->notifyInvoiceCreated($invoice->client_id, $invoice->invoice_number, $invoice->id);
-        return back()->with('success', 'Invoice notification sent to client.');
+        Mail::to($invoice->client)->queue(new InvoiceMail($invoice));
+
+        return back()->with('success', 'Invoice emailed to ' . $invoice->client->email . '.');
     }
 
     public function destroy(Invoice $invoice)

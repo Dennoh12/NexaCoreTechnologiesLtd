@@ -1,123 +1,154 @@
 @extends('layouts.public')
 
-@section('title', $post->title . ' — NexaCore Blog')
+@section('title', $post->title)
+@section('description', \Illuminate\Support\Str::limit($post->excerpt ?: strip_tags($post->content), 155))
+@section('og_image', $post->featured_image_url)
 
 @section('content')
+@php
+    $readMinutes = max(1, (int) ceil(str_word_count(strip_tags($post->content)) / 220));
+@endphp
 
-<section class="bg-gradient-to-r from-dark to-slate-800 py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <a href="{{ route('blog') }}" class="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-4 transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            Back to Blog
-        </a>
-        @if($post->category)
-        <a href="{{ route('blog', ['category' => $post->category->slug]) }}" class="inline-block text-xs font-semibold text-white bg-primary px-3 py-1 rounded-full mb-3">{{ $post->category->name }}</a>
-        @endif
-        <h1 class="text-3xl sm:text-4xl font-bold text-white mb-4">{{ $post->title }}</h1>
-        <div class="flex flex-wrap items-center gap-4 text-white/60 text-sm">
-            <span>By {{ $post->author->name }}</span>
-            <span>{{ $post->published_at?->format('d/m/Y') }}</span>
-            <span>{{ number_format($post->views) }} views</span>
-        </div>
-    </div>
-</section>
-
-<section class="py-16 bg-background">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {{-- Featured Image --}}
-        <div class="rounded-xl overflow-hidden mb-10">
-            <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}"
-                 class="w-full" onerror="this.src='https://placehold.co/800x400/1D4ED8/white?text=Blog'">
-        </div>
-
-        {{-- Content --}}
-        <div class="bg-white rounded-xl border border-slate-100 p-8 mb-8 prose prose-slate max-w-none
-                    prose-headings:text-dark prose-a:text-primary">
-            {!! $post->content !!}
-        </div>
-
-        {{-- Tags --}}
-        @if($post->tags && count($post->tags) > 0)
-        <div class="flex flex-wrap gap-2 mb-8">
-            @foreach($post->tags as $tag)
-            <a href="{{ route('blog', ['tag' => $tag]) }}" class="text-sm bg-slate-100 text-muted hover:bg-primary hover:text-white px-3 py-1 rounded-full transition-colors">
-                #{{ $tag }}
+<article>
+    <header class="page-hero">
+        <div class="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]"></div>
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[36rem] h-[24rem] max-w-full rounded-full bg-primary/25 blur-[110px] pointer-events-none"></div>
+        <div class="relative max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-24 sm:pb-32 text-center">
+            <a href="{{ route('blog') }}" class="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+                All articles
             </a>
-            @endforeach
+            @if($post->category)
+            <div class="mt-6">
+                <a href="{{ route('blog', ['category' => $post->category->slug]) }}" class="badge bg-primary/20 text-sky-300 ring-primary/40 hover:bg-primary/30">{{ $post->category->name }}</a>
+            </div>
+            @endif
+            <h1 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">{{ $post->title }}</h1>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-slate-400">
+                <span class="inline-flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-sky-500 text-white text-xs font-semibold flex items-center justify-center">{{ substr($post->author->name, 0, 1) }}</span>
+                    <span class="text-slate-200">{{ $post->author->name }}</span>
+                </span>
+                <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('F j, Y') }}</time>
+                <span>{{ $readMinutes }} min read</span>
+                <span class="hidden sm:inline">{{ number_format($post->views) }} views</span>
+            </div>
         </div>
-        @endif
+    </header>
 
-        {{-- Comments --}}
-        <div class="card mb-8">
-            <h2 class="text-xl font-bold text-dark mb-6">Comments ({{ $post->comments->count() }})</h2>
-            @if($post->comments->count() > 0)
-            <div class="space-y-4 mb-6">
-                @foreach($post->comments as $comment)
-                <div class="flex items-start gap-3 pb-4 border-b border-slate-50 last:border-0">
-                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center font-semibold text-primary flex-shrink-0">
-                        {{ substr($comment->name, 0, 1) }}
-                    </div>
-                    <div class="flex-1">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="font-medium text-dark text-sm">{{ $comment->name }}</span>
-                            <span class="text-xs text-muted">{{ $comment->created_at->format('d/m/Y H:i') }}</span>
-                        </div>
-                        <p class="text-sm text-muted">{{ $comment->body }}</p>
-                    </div>
-                </div>
+    <div class="bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="-mt-16 sm:-mt-24 relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-2xl shadow-slate-900/20 aspect-[16/9]">
+                <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" class="w-full h-full object-cover"
+                     onerror="this.src='https://placehold.co/1200x675/1D4ED8/white?text=Blog'">
+            </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div class="prose-nexa sm:prose-lg">
+                {!! $post->content !!}
+            </div>
+
+            @if($post->tags && count($post->tags) > 0)
+            <div class="mt-10 pt-8 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                <span class="text-sm font-medium text-dark mr-1">Tags:</span>
+                @foreach($post->tags as $tag)
+                <a href="{{ route('blog', ['tag' => $tag]) }}" class="text-sm bg-slate-100 text-slate-600 hover:bg-primary hover:text-white px-3 py-1 rounded-full transition-colors">#{{ $tag }}</a>
                 @endforeach
             </div>
-            @else
-            <p class="text-muted text-sm mb-6">No comments yet. Be the first!</p>
             @endif
 
-            {{-- Comment Form --}}
-            <h3 class="font-semibold text-dark mb-4">Leave a Comment</h3>
-            <form method="POST" action="{{ route('blog.comment', $post->slug) }}" class="space-y-4">
+            {{-- Share --}}
+            @php $shareUrl = urlencode(url()->current()); $shareText = urlencode($post->title); @endphp
+            <div class="mt-8 flex flex-wrap items-center gap-2">
+                <span class="text-sm font-medium text-dark mr-1">Share:</span>
+                <a href="https://wa.me/?text={{ $shareText }}%20{{ $shareUrl }}" target="_blank" rel="noopener" class="btn-secondary btn-sm">WhatsApp</a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" target="_blank" rel="noopener" class="btn-secondary btn-sm">LinkedIn</a>
+                <a href="https://twitter.com/intent/tweet?url={{ $shareUrl }}&text={{ $shareText }}" target="_blank" rel="noopener" class="btn-secondary btn-sm">X</a>
+            </div>
+        </div>
+    </div>
+</article>
+
+{{-- Comments --}}
+<section class="bg-background py-14 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="text-2xl font-bold text-dark tracking-tight">
+            Comments <span class="text-muted font-medium">({{ $post->comments->count() }})</span>
+        </h2>
+
+        @if($post->comments->count() > 0)
+        <ul class="mt-6 space-y-4">
+            @foreach($post->comments as $comment)
+            <li class="card flex items-start gap-4">
+                <span class="w-10 h-10 rounded-full bg-primary/10 text-primary font-semibold flex items-center justify-center flex-shrink-0">{{ strtoupper(substr($comment->name, 0, 1)) }}</span>
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-baseline gap-x-2">
+                        <span class="font-semibold text-dark text-sm">{{ $comment->name }}</span>
+                        <time class="text-xs text-muted" datetime="{{ $comment->created_at->toIso8601String() }}">{{ $comment->created_at->diffForHumans() }}</time>
+                    </div>
+                    <p class="mt-1.5 text-sm text-slate-600 leading-relaxed break-words">{{ $comment->body }}</p>
+                </div>
+            </li>
+            @endforeach
+        </ul>
+        @else
+        <p class="mt-3 text-muted">No comments yet — be the first to share your thoughts.</p>
+        @endif
+
+        <div class="card mt-8 lg:p-8">
+            <h3 class="card-title">Leave a comment</h3>
+            <p class="mt-1 text-sm text-muted">Your email won't be published. Comments are reviewed before they appear.</p>
+            <form method="POST" action="{{ route('blog.comment', $post->slug) }}" class="mt-6 space-y-5">
                 @csrf
-                <div class="grid sm:grid-cols-2 gap-4">
+                <x-honeypot />
+                <div class="form-grid">
                     <div>
-                        <label class="label">Name *</label>
-                        <input type="text" name="name" value="{{ old('name') }}" required class="input">
-                        @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        <label for="c-name" class="label">Name <span class="text-red-500">*</span></label>
+                        <input id="c-name" type="text" name="name" value="{{ old('name') }}" required autocomplete="name" class="input @error('name') border-red-400 @enderror">
+                        @error('name') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="label">Email *</label>
-                        <input type="email" name="email" value="{{ old('email') }}" required class="input">
-                        @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        <label for="c-email" class="label">Email <span class="text-red-500">*</span></label>
+                        <input id="c-email" type="email" name="email" value="{{ old('email') }}" required autocomplete="email" class="input @error('email') border-red-400 @enderror">
+                        @error('email') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
                 <div>
-                    <label class="label">Comment *</label>
-                    <textarea name="body" rows="4" required class="input">{{ old('body') }}</textarea>
-                    @error('body') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    <label for="c-body" class="label">Comment <span class="text-red-500">*</span></label>
+                    <textarea id="c-body" name="body" rows="4" required class="input @error('body') border-red-400 @enderror">{{ old('body') }}</textarea>
+                    @error('body') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                 </div>
-                <button type="submit" class="btn-primary">Submit Comment</button>
+                <button type="submit" class="btn-primary w-full sm:w-auto">Post comment</button>
             </form>
         </div>
-
-        {{-- Related Posts --}}
-        @if($related->count() > 0)
-        <div>
-            <h2 class="text-xl font-bold text-dark mb-6">Related Articles</h2>
-            <div class="grid sm:grid-cols-3 gap-6">
-                @foreach($related as $r)
-                <a href="{{ route('blog.show', $r->slug) }}" class="bg-white rounded-xl overflow-hidden border border-slate-100 hover:border-primary transition-all group block">
-                    <div class="aspect-video bg-slate-100 overflow-hidden">
-                        <img src="{{ $r->featured_image_url }}" alt="{{ $r->title }}"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                             onerror="this.src='https://placehold.co/400x250/1D4ED8/white?text=Blog'">
-                    </div>
-                    <div class="p-4">
-                        <p class="font-semibold text-dark text-sm line-clamp-2 group-hover:text-primary transition-colors">{{ $r->title }}</p>
-                        <p class="text-xs text-muted mt-1">{{ $r->published_at?->format('d/m/Y') }}</p>
-                    </div>
-                </a>
-                @endforeach
-            </div>
-        </div>
-        @endif
     </div>
 </section>
+
+@if($related->count() > 0)
+<section class="bg-white py-14 sm:py-16">
+    <div class="container-site">
+        <div class="flex items-end justify-between gap-4 mb-6">
+            <h2 class="text-2xl font-bold text-dark tracking-tight">Keep reading</h2>
+            <a href="{{ route('blog') }}" class="card-link">All articles →</a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($related as $r)
+            <a href="{{ route('blog.show', $r->slug) }}" class="group card-flush hover-lift block {{ $loop->last && $loop->count === 3 ? 'sm:col-span-2 lg:col-span-1' : '' }}">
+                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <img src="{{ $r->featured_image_url }}" alt="{{ $r->title }}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/1D4ED8/white?text=Blog'">
+                </div>
+                <div class="p-5">
+                    <time class="text-xs text-muted">{{ $r->published_at?->format('M j, Y') }}</time>
+                    <p class="mt-1 font-semibold text-dark leading-snug line-clamp-2 group-hover:text-primary transition-colors">{{ $r->title }}</p>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 @endsection

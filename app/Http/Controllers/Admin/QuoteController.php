@@ -75,11 +75,15 @@ class QuoteController extends Controller
     {
         $request->validate(['message' => 'required|string|max:3000']);
 
-        // Send reply email (simple log mailer for now)
-        \Illuminate\Support\Facades\Mail::raw($request->message, function ($mail) use ($quote) {
-            $mail->to($quote->email, $quote->name)
-                 ->subject('Re: Your Quote Request - ' . config('app.name'));
-        });
+        try {
+            \Illuminate\Support\Facades\Mail::raw($request->message, function ($mail) use ($quote) {
+                $mail->to($quote->email, $quote->name)
+                     ->subject('Re: Your Quote Request - ' . config('app.name'));
+            });
+        } catch (\Throwable $e) {
+            report($e);
+            return back()->withInput()->with('error', 'The reply could not be sent. Check the mail settings and try again.');
+        }
 
         $quote->update(['status' => 'reviewed']);
 

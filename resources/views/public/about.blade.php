@@ -1,94 +1,85 @@
 @extends('layouts.public')
 
-@section('title', 'About Us — NexaCore Technologies Ltd')
+@section('title', 'About Us')
 @section('description', 'Learn about NexaCore Technologies Ltd — our story, mission, vision, team, and milestones as Kenya\'s trusted IT partner.')
 
 @section('content')
+@php
+    $plus = fn ($v) => str_ends_with((string) $v, '+') ? $v : $v . '+';
+    $s = fn ($key, $default) => $plus(\App\Models\Setting::get($key, $default));
+@endphp
 
-{{-- Hero --}}
-<section class="bg-gradient-to-r from-dark to-slate-800 py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-            <p class="text-primary font-semibold text-sm uppercase tracking-wider mb-2">About Us</p>
-            <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4">Our Story</h1>
-            <p class="text-xl text-white/70">Building Kenya's digital future, one solution at a time.</p>
+@include('partials.page-hero', [
+    'eyebrow' => 'About us',
+    'title' => "Building Kenya's digital future, one solution at a time",
+    'subtitle' => 'We help ambitious businesses across East Africa use technology to work smarter, serve customers better and grow faster.',
+    'crumbs' => ['About' => null],
+])
+
+{{-- Story --}}
+<section class="section bg-white">
+    <div class="container-site grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+            <span class="eyebrow">Our story</span>
+            <h2 class="section-title mt-3">From a small web shop to a full-service IT partner</h2>
+            <div class="mt-6 space-y-4 text-slate-600 leading-relaxed">
+                <p>NexaCore Technologies Ltd was founded with a simple but powerful vision: to make world-class technology accessible to Kenyan businesses of all sizes. We saw small and medium enterprises struggling to compete digitally without access to quality, affordable IT solutions.</p>
+                <p>Starting as a small web development shop in Nairobi, we've grown into a full-service company with expertise spanning web and mobile development, enterprise software, cybersecurity, cloud and IT infrastructure.</p>
+                <p>Today we serve clients across Kenya and East Africa in retail, healthcare, education, logistics, finance and hospitality.</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 sm:gap-5">
+            @foreach([
+                [$s('stat_projects', '150+'), 'Projects delivered', 'bg-gradient-to-br from-primary to-blue-500 text-white', 'text-white/80'],
+                [$s('stat_clients', '80+'), 'Happy clients', 'bg-white ring-1 ring-slate-200', 'text-muted'],
+                [$s('stat_experience', '5+'), 'Years of excellence', 'bg-white ring-1 ring-slate-200', 'text-muted'],
+                [$s('stat_technologies', '30+'), 'Technologies', 'bg-dark text-white', 'text-white/70'],
+            ] as [$value, $label, $bg, $labelColor])
+            <div class="rounded-3xl {{ $bg }} p-6 sm:p-8 shadow-sm">
+                <p class="text-4xl sm:text-5xl font-extrabold tracking-tight {{ str_contains($bg, 'text-white') ? '' : 'text-primary' }}">{{ $value }}</p>
+                <p class="mt-2 text-sm sm:text-base font-medium {{ $labelColor }}">{{ $label }}</p>
+            </div>
+            @endforeach
         </div>
     </div>
 </section>
 
-{{-- Story & Mission --}}
-<section class="py-20 bg-background">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-                <p class="text-primary font-semibold text-sm uppercase tracking-wider mb-2">Company Story</p>
-                <h2 class="text-3xl font-bold text-dark mb-6">From a Vision to Kenya's Leading IT Firm</h2>
-                <div class="space-y-4 text-muted leading-relaxed">
-                    <p>NexaCore Technologies Ltd was founded with a simple but powerful vision: to make world-class technology accessible to Kenyan businesses of all sizes. We saw a gap — small and medium enterprises struggling to compete digitally while lacking access to quality, affordable IT solutions.</p>
-                    <p>Starting as a small web development shop in Nairobi, we've grown into a full-service IT solutions company with expertise spanning web development, mobile applications, enterprise software, cybersecurity, cloud solutions, and IT infrastructure.</p>
-                    <p>Today, we serve clients across Kenya and East Africa, helping businesses in retail, healthcare, education, logistics, finance, and hospitality leverage technology to achieve their goals.</p>
-                </div>
+{{-- Mission, vision & values --}}
+<section class="section bg-background">
+    <div class="container-site">
+        <div class="grid md:grid-cols-2 gap-6">
+            @foreach([
+                ['Our mission', 'To empower businesses with innovative, reliable and affordable technology solutions that drive growth, efficiency and competitive advantage in the digital economy.', 'M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z'],
+                ['Our vision', "To be East Africa's most trusted technology partner, enabling every business — regardless of size — to harness the full power of digital transformation.", 'M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z M15 12a3 3 0 11-6 0 3 3 0 016 0z'],
+            ] as [$title, $text, $icon])
+            <div class="card lg:p-10 relative overflow-hidden">
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary/5"></div>
+                <span class="relative w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icon }}"/></svg>
+                </span>
+                <h3 class="relative mt-5 text-xl font-bold text-dark">{{ $title }}</h3>
+                <p class="relative mt-3 text-slate-600 leading-relaxed">{{ $text }}</p>
             </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div class="card bg-primary text-white border-0">
-                    <p class="text-4xl font-bold mb-1">150+</p>
-                    <p class="text-white/80">Projects Delivered</p>
-                </div>
-                <div class="card">
-                    <p class="text-4xl font-bold text-primary mb-1">80+</p>
-                    <p class="text-muted">Happy Clients</p>
-                </div>
-                <div class="card">
-                    <p class="text-4xl font-bold text-primary mb-1">5+</p>
-                    <p class="text-muted">Years of Excellence</p>
-                </div>
-                <div class="card bg-dark text-white border-0">
-                    <p class="text-4xl font-bold mb-1">30+</p>
-                    <p class="text-white/80">Technologies</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- Mission & Vision --}}
-<section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-2 gap-8 mb-16">
-            <div class="card border-l-4 border-primary">
-                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-                </div>
-                <h3 class="text-xl font-bold text-dark mb-3">Our Mission</h3>
-                <p class="text-muted leading-relaxed">To empower businesses with innovative, reliable, and affordable technology solutions that drive growth, efficiency, and competitive advantage in the digital economy.</p>
-            </div>
-            <div class="card border-l-4 border-accent">
-                <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                </div>
-                <h3 class="text-xl font-bold text-dark mb-3">Our Vision</h3>
-                <p class="text-muted leading-relaxed">To be East Africa's most trusted technology partner, enabling every business — regardless of size — to harness the full power of digital transformation.</p>
-            </div>
+            @endforeach
         </div>
 
-        {{-- Values --}}
-        <div class="text-center mb-10">
-            <h2 class="text-3xl font-bold text-dark mb-2">Our Core Values</h2>
+        <div class="text-center max-w-2xl mx-auto mt-20 mb-10">
+            <span class="eyebrow">What drives us</span>
+            <h2 class="section-title mt-3">Our core values</h2>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-            @php
-            $values = [
-                ['icon' => '🎯', 'title' => 'Excellence', 'desc' => 'We set high standards in everything we deliver.'],
-                ['icon' => '🤝', 'title' => 'Integrity', 'desc' => 'Transparent, honest, and ethical in all dealings.'],
-                ['icon' => '💡', 'title' => 'Innovation', 'desc' => 'Constantly exploring new technologies and approaches.'],
-                ['icon' => '⚡', 'title' => 'Reliability', 'desc' => 'Dependable solutions and consistent performance.'],
-            ];
-            @endphp
-            @foreach($values as $v)
-            <div class="card text-center">
-                <div class="text-4xl mb-3">{{ $v['icon'] }}</div>
-                <h3 class="font-bold text-dark mb-2">{{ $v['title'] }}</h3>
-                <p class="text-sm text-muted">{{ $v['desc'] }}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            @foreach([
+                ['Excellence', 'We set high standards in everything we deliver.', 'M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z', 'bg-amber-50 text-amber-600'],
+                ['Integrity', 'Transparent, honest and ethical in all our dealings.', 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z', 'bg-emerald-50 text-emerald-600'],
+                ['Innovation', 'Constantly exploring new technologies and better ways.', 'M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18', 'bg-violet-50 text-violet-600'],
+                ['Reliability', 'Dependable solutions and consistent performance.', 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z', 'bg-blue-50 text-blue-600'],
+            ] as [$title, $desc, $icon, $color])
+            <div class="card hover-lift">
+                <span class="w-11 h-11 rounded-xl {{ $color }} flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icon }}"/></svg>
+                </span>
+                <h3 class="mt-4 font-semibold text-dark">{{ $title }}</h3>
+                <p class="mt-1.5 text-sm text-muted leading-relaxed">{{ $desc }}</p>
             </div>
             @endforeach
         </div>
@@ -97,30 +88,37 @@
 
 {{-- Team --}}
 @if($team->count() > 0)
-<section class="py-20 bg-background">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-            <p class="text-primary font-semibold text-sm uppercase tracking-wider mb-2">The People Behind NexaCore</p>
-            <h2 class="section-title">Meet Our Team</h2>
+<section class="section bg-white">
+    <div class="container-site">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="eyebrow">The people behind NexaCore</span>
+            <h2 class="section-title mt-3">Meet our team</h2>
             <p class="section-subtitle">Talented professionals dedicated to your success.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($team as $member)
-            <div class="card text-center group">
-                <img src="{{ $member->photo_url }}" alt="{{ $member->name }}"
-                     class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-4 border-slate-100 group-hover:border-primary transition-colors">
-                <h3 class="font-semibold text-dark">{{ $member->name }}</h3>
+            <div class="group card text-center hover-lift">
+                <div class="relative w-28 h-28 mx-auto">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-sky-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" loading="lazy"
+                         class="relative w-28 h-28 rounded-full object-cover p-1 bg-white ring-1 ring-slate-200 group-hover:ring-0 transition">
+                </div>
+                <h3 class="mt-5 font-semibold text-dark">{{ $member->name }}</h3>
                 <p class="text-sm text-primary font-medium">{{ $member->role }}</p>
                 @if($member->bio)
-                <p class="text-xs text-muted mt-2 line-clamp-2">{{ $member->bio }}</p>
+                <p class="mt-3 text-sm text-muted line-clamp-3">{{ $member->bio }}</p>
                 @endif
-                @if($member->social_links)
-                <div class="flex justify-center gap-2 mt-3">
-                    @if(isset($member->social_links['linkedin']))
-                    <a href="{{ $member->social_links['linkedin'] }}" target="_blank" class="w-7 h-7 bg-slate-100 hover:bg-primary hover:text-white rounded-full flex items-center justify-center text-xs transition-colors">in</a>
+                @if(!empty($member->social_links['linkedin']) || !empty($member->social_links['twitter']))
+                <div class="flex justify-center gap-2 mt-4">
+                    @if(!empty($member->social_links['linkedin']))
+                    <a href="{{ $member->social_links['linkedin'] }}" target="_blank" rel="noopener" aria-label="{{ $member->name }} on LinkedIn" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-primary hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+                    </a>
                     @endif
-                    @if(isset($member->social_links['twitter']))
-                    <a href="{{ $member->social_links['twitter'] }}" target="_blank" class="w-7 h-7 bg-slate-100 hover:bg-primary hover:text-white rounded-full flex items-center justify-center text-xs transition-colors">tw</a>
+                    @if(!empty($member->social_links['twitter']))
+                    <a href="{{ $member->social_links['twitter'] }}" target="_blank" rel="noopener" aria-label="{{ $member->name }} on X" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-primary hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
                     @endif
                 </div>
                 @endif
@@ -132,51 +130,35 @@
 @endif
 
 {{-- Timeline --}}
-<section class="py-20 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-            <p class="text-primary font-semibold text-sm uppercase tracking-wider mb-2">Our Journey</p>
-            <h2 class="section-title">Company Milestones</h2>
+<section class="section {{ $team->count() > 0 ? 'bg-background' : 'bg-white' }}">
+    <div class="container-site">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="eyebrow">Our journey</span>
+            <h2 class="section-title mt-3">Company milestones</h2>
         </div>
-        <div class="relative">
-            <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-slate-200"></div>
-            <div class="space-y-8">
-                @php
-                $milestones = [
-                    ['year' => '2019', 'title' => 'Company Founded', 'desc' => 'NexaCore Technologies Ltd was established in Nairobi with a focus on web development for SMEs.'],
-                    ['year' => '2020', 'title' => 'First 20 Clients', 'desc' => 'Grew to serve 20+ clients across Nairobi. Launched mobile app development division.'],
-                    ['year' => '2021', 'title' => 'IT Support & Networking', 'desc' => 'Expanded into IT support and networking infrastructure. Opened first dedicated office.'],
-                    ['year' => '2022', 'title' => 'Cloud & Cybersecurity', 'desc' => 'Launched cloud solutions and cybersecurity services. Team grew to 10 full-time professionals.'],
-                    ['year' => '2023', 'title' => 'Regional Expansion', 'desc' => 'Extended operations to Uganda and Tanzania. Delivered 100th project milestone.'],
-                    ['year' => '2024', 'title' => 'Enterprise Solutions', 'desc' => 'Launched enterprise software division. Partnered with global technology providers.'],
-                    ['year' => '2025', 'title' => 'Growing Forward', 'desc' => 'Continuing to innovate and serve 80+ clients. Building the next generation of Kenyan tech.'],
-                ];
-                @endphp
-                @foreach($milestones as $m)
-                <div class="relative flex items-start gap-6">
-                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center flex-shrink-0 z-10 border-4 border-background">
-                        <span class="text-white font-bold text-xs text-center leading-tight">{{ $m['year'] }}</span>
-                    </div>
-                    <div class="card flex-1 mt-2">
-                        <h3 class="font-semibold text-dark mb-1">{{ $m['title'] }}</h3>
-                        <p class="text-sm text-muted">{{ $m['desc'] }}</p>
-                    </div>
+        <div class="relative max-w-4xl mx-auto">
+            <div class="absolute left-5 md:left-1/2 top-2 bottom-2 w-px bg-gradient-to-b from-primary/40 via-slate-200 to-transparent md:-translate-x-px" aria-hidden="true"></div>
+            <ol>
+            @foreach([
+                ['2019', 'Company founded', 'NexaCore Technologies Ltd was established in Nairobi with a focus on web development for SMEs.'],
+                ['2020', 'First 20 clients', 'Grew to serve 20+ clients across Nairobi and launched our mobile app development division.'],
+                ['2021', 'IT support & networking', 'Expanded into IT support and networking infrastructure, and opened our first dedicated office.'],
+                ['2022', 'Cloud & cybersecurity', 'Launched cloud and cybersecurity services. The team grew to 10 full-time professionals.'],
+                ['2023', 'Regional expansion', 'Extended operations to Uganda and Tanzania and delivered our 100th project.'],
+                ['2024', 'Enterprise solutions', 'Launched our enterprise software division and partnered with global technology providers.'],
+                ['2025', 'Growing forward', 'Serving 80+ clients and building the next generation of Kenyan tech.'],
+            ] as [$year, $title, $desc])
+            <li class="relative pl-14 md:pl-0 pb-8 last:pb-0 md:grid md:grid-cols-2 md:gap-12">
+                <span class="absolute left-5 md:left-1/2 top-1.5 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-primary ring-4 ring-primary/15"></span>
+                <div class="{{ $loop->even ? 'md:col-start-2' : 'md:text-right' }}">
+                    <span class="inline-block text-xs font-bold text-primary bg-primary/10 rounded-full px-2.5 py-1">{{ $year }}</span>
+                    <h3 class="mt-2 font-semibold text-dark">{{ $title }}</h3>
+                    <p class="mt-1 text-sm text-muted leading-relaxed">{{ $desc }}</p>
                 </div>
-                @endforeach
-            </div>
+            </li>
+            @endforeach
+            </ol>
         </div>
-    </div>
-</section>
-
-{{-- CTA --}}
-<section class="py-20 bg-primary">
-    <div class="max-w-3xl mx-auto px-4 text-center">
-        <h2 class="text-3xl font-bold text-white mb-4">Ready to Work With Us?</h2>
-        <p class="text-white/80 mb-8">Join 80+ businesses that trust NexaCore with their technology needs.</p>
-        <a href="{{ route('quote') }}" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-slate-100 transition-colors text-lg">
-            Get a Free Quote
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
     </div>
 </section>
 

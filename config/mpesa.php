@@ -6,5 +6,8 @@ return [
     'shortcode'       => env('MPESA_SHORTCODE', ''),
     'passkey'         => env('MPESA_PASSKEY', ''),
     'callback_url'    => env('MPESA_CALLBACK_URL', ''),
+    // Appended to the callback URL as ?token=… and verified on every callback,
+    // since Safaricom does not sign STK Push callbacks.
+    'callback_secret' => env('MPESA_CALLBACK_SECRET', ''),
     'environment'     => env('MPESA_ENVIRONMENT', 'sandbox'),
 ];

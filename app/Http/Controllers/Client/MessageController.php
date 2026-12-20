@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Events\MessageSent;
 use App\Models\Message;
 use App\Models\User;
 use App\Services\NotificationService;
@@ -33,8 +34,8 @@ class MessageController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'body'     => 'nullable|string|max:5000',
-            'file'     => 'nullable|file|max:10240',
+            'body'        => 'nullable|required_without:file|string|max:5000',
+            'file'        => 'nullable|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,png,jpg,jpeg,zip',
         ]);
 
         $admin = User::where('role', 'admin')->first();
@@ -49,12 +50,19 @@ class MessageController extends Controller
         ];
 
         if ($request->hasFile('file')) {
-            $path         = $request->file('file')->store('messages', 'public');
+            $path         = $request->file('file')->store('messages', 'local');
             $data['file_path'] = $path;
             $data['file_name'] = $request->file('file')->getClientOriginalName();
         }
 
-        Message::create($data);
+        $message = Message::create($data);
+
+        try {
+            broadcast(new MessageSent($message));
+        } catch (\Throwable $e) {
+            // Real-time delivery is best-effort; the message is already saved
+            report($e);
+        }
 
         app(NotificationService::class)->notifyNewMessage($admin->id, auth()->id(), auth()->user()->name);
 

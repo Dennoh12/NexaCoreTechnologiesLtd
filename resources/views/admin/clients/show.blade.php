@@ -16,7 +16,7 @@
     <div class="card text-center">
         <img src="{{ $client->profile_photo_url }}" alt="{{ $client->name }}" class="w-20 h-20 rounded-full object-cover mx-auto mb-3">
         <h2 class="font-bold text-dark text-lg">{{ $client->name }}</h2>
-        <p class="text-sm text-muted">{{ $client->email }}</p>
+        <p class="text-sm text-muted break-all">{{ $client->email }}</p>
         @if($client->company_name)
         <p class="text-sm text-muted mt-1">{{ $client->company_name }}</p>
         @endif

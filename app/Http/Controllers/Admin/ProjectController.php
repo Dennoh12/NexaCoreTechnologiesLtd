@@ -145,9 +145,9 @@ class ProjectController extends Controller
 
     public function uploadFile(Request $request, Project $project)
     {
-        $request->validate(['file' => 'required|file|max:10240']);
+        $request->validate(['file' => 'required|file|max:10240|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,png,jpg,jpeg,zip']);
         $file = $request->file('file');
-        $path = $file->store('projects/' . $project->id, 'public');
+        $path = $file->store('projects/' . $project->id, 'local');
 
         Document::create([
             'user_id'    => $project->client_id,
@@ -159,5 +159,10 @@ class ProjectController extends Controller
         ]);
 
         return back()->with('success', 'File attached to project.');
+    }
+
+    public function downloadFile(Document $document)
+    {
+        return $document->storageDisk()->download($document->file_path, $document->name);
     }
 }

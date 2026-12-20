@@ -65,7 +65,7 @@
                             <input type="file" name="featured_image" accept="image/*" class="input">
                         </div>
                     </div>
-                    <div class="flex gap-2 mt-5">
+                    <div class="flex flex-wrap gap-2 mt-5">
                         <button type="submit" class="btn-primary flex-1 justify-center">Save Post</button>
                         <a href="{{ route('admin.blog.index') }}" class="btn-secondary">Cancel</a>
                     </div>

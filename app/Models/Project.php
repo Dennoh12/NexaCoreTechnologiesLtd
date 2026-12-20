@@ -51,12 +51,13 @@ class Project extends Model
     public function getStatusBadgeAttribute(): string
     {
         return match($this->status) {
-            'pending'     => '<span class="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded-full">Pending</span>',
-            'in_progress' => '<span class="px-2 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded-full">In Progress</span>',
-            'review'      => '<span class="px-2 py-1 text-xs font-semibold bg-purple-100 text-purple-800 rounded-full">Review</span>',
-            'completed'   => '<span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded-full">Completed</span>',
-            'cancelled'   => '<span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-800 rounded-full">Cancelled</span>',
-            default       => '<span class="px-2 py-1 text-xs font-semibold bg-gray-100 text-gray-800 rounded-full">Unknown</span>',
+            'pending'     => '<span class="badge-yellow">Pending</span>',
+            'in_progress' => '<span class="badge-blue">In Progress</span>',
+            'review'      => '<span class="badge-purple">Review</span>',
+            'completed'   => '<span class="badge-green">Completed</span>',
+            'on_hold'     => '<span class="badge-orange">On Hold</span>',
+            'cancelled'   => '<span class="badge-red">Cancelled</span>',
+            default       => '<span class="badge-gray">Unknown</span>',
         };
     }
 }

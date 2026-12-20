@@ -17,6 +17,16 @@ class Message extends Model
         ];
     }
 
+    public static function channelFor(int $userA, int $userB): string
+    {
+        return 'conversation.' . min($userA, $userB) . '.' . max($userA, $userB);
+    }
+
+    public function getAttachmentUrlAttribute(): ?string
+    {
+        return $this->file_path ? route('messages.attachment', $this) : null;
+    }
+
     public function sender()
     {
         return $this->belongsTo(User::class, 'sender_id');

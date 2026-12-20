@@ -1,157 +1,178 @@
 @extends('layouts.client')
 @section('title', $project->title)
-@section('page-title', $project->title)
+@section('page-title', 'Project details')
 
 @section('content')
+@php
+    $overdue = $project->deadline && $project->deadline->isPast() && $project->status !== 'completed';
+    $milestones = $project->milestones;
+    $doneCount = $milestones->where('is_completed', true)->count();
+    $currentId = $milestones->firstWhere('is_completed', false)?->id;
+@endphp
 
-<div class="mb-4">
-    <a href="{{ route('client.projects.index') }}" class="inline-flex items-center gap-1 text-sm text-muted hover:text-primary transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        Back to Projects
-    </a>
+<a href="{{ route('client.projects.index') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary transition-colors mb-4">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+    All projects
+</a>
+
+{{-- Overview --}}
+<div class="card mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div class="flex items-start gap-4 min-w-0">
+            <span class="hidden sm:flex w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-sky-500 text-white items-center justify-center text-xl font-bold flex-shrink-0">
+                {{ strtoupper(substr($project->title, 0, 1)) }}
+            </span>
+            <div class="min-w-0">
+                <h2 class="text-xl sm:text-2xl font-bold text-dark tracking-tight break-words">{{ $project->title }}</h2>
+                <p class="mt-0.5 text-sm text-muted">{{ $project->service_type }}</p>
+            </div>
+        </div>
+        <div class="flex-shrink-0">{!! $project->status_badge !!}</div>
+    </div>
+
+    @if($project->description)
+    <p class="mt-5 text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ $project->description }}</p>
+    @endif
+
+    <dl class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-5">
+        <div>
+            <dt class="text-xs text-muted">Start date</dt>
+            <dd class="mt-1 text-sm font-semibold text-dark">{{ $project->start_date?->format('M j, Y') ?? '—' }}</dd>
+        </div>
+        <div>
+            <dt class="text-xs text-muted">Deadline</dt>
+            <dd class="mt-1 text-sm font-semibold {{ $overdue ? 'text-red-600' : 'text-dark' }}">{{ $project->deadline?->format('M j, Y') ?? '—' }}</dd>
+        </div>
+        <div>
+            <dt class="text-xs text-muted">Milestones</dt>
+            <dd class="mt-1 text-sm font-semibold text-dark">{{ $doneCount }} / {{ $milestones->count() }} done</dd>
+        </div>
+        <div class="col-span-2 lg:col-span-1">
+            <dt class="text-xs text-muted">Overall progress</dt>
+            <dd class="mt-2 flex items-center gap-3">
+                <span class="progress-bar flex-1"><span class="progress-fill block" style="width: {{ $project->progress }}%"></span></span>
+                <span class="text-sm font-bold text-primary">{{ $project->progress }}%</span>
+            </dd>
+        </div>
+    </dl>
 </div>
 
 <div class="grid lg:grid-cols-3 gap-6">
-    <div class="lg:col-span-2 space-y-6">
-        {{-- Info --}}
-        <div class="card">
-            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                <div>
-                    <h2 class="text-xl font-bold text-dark">{{ $project->title }}</h2>
-                    <p class="text-muted text-sm">{{ $project->service_type }}</p>
-                </div>
-                {!! $project->status_badge !!}
-            </div>
-            @if($project->description)
-            <p class="text-muted text-sm leading-relaxed mb-4">{{ $project->description }}</p>
-            @endif
-            <div class="grid sm:grid-cols-3 gap-4 pt-4 border-t border-slate-50">
-                <div>
-                    <p class="text-xs text-muted">Start Date</p>
-                    <p class="font-medium text-nexatext text-sm">{{ $project->start_date ? $project->start_date->format('d/m/Y') : '—' }}</p>
-                </div>
-                <div>
-                    <p class="text-xs text-muted">Deadline</p>
-                    <p class="font-medium text-sm {{ $project->deadline && $project->deadline->isPast() && $project->status !== 'completed' ? 'text-red-600' : 'text-nexatext' }}">
-                        {{ $project->deadline ? $project->deadline->format('d/m/Y') : '—' }}
-                    </p>
-                </div>
-                <div>
-                    <p class="text-xs text-muted">Overall Progress</p>
-                    <div class="flex items-center gap-2 mt-1">
-                        <div class="flex-1 progress-bar">
-                            <div class="progress-fill" style="width: {{ $project->progress }}%"></div>
-                        </div>
-                        <span class="text-sm font-bold text-primary">{{ $project->progress }}%</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+    <div class="lg:col-span-2 space-y-6 min-w-0">
         {{-- Milestones --}}
-        @if($project->milestones->count() > 0)
+        @if($milestones->count() > 0)
         <div class="card">
-            <h3 class="font-semibold text-dark mb-4">Project Milestones</h3>
-            <div class="flex items-center gap-0">
-                @foreach($project->milestones as $i => $milestone)
-                <div class="flex-1 flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 z-10
-                        {{ $milestone->status === 'completed' ? 'bg-green-500 border-green-500 text-white' :
-                           ($milestone->status === 'in_progress' ? 'bg-primary border-primary text-white' :
-                           'bg-white border-slate-200 text-muted') }}">
-                        @if($milestone->status === 'completed')
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <div class="card-header">
+                <h3 class="card-title">Milestones</h3>
+                <span class="text-xs font-medium text-muted">{{ $doneCount }} of {{ $milestones->count() }} complete</span>
+            </div>
+            <ol class="relative">
+                @foreach($milestones as $milestone)
+                @php $isCurrent = $milestone->id === $currentId; @endphp
+                <li class="relative flex gap-4 pb-6 last:pb-0">
+                    @unless($loop->last)
+                    <span class="absolute left-[15px] top-8 bottom-0 w-0.5 {{ $milestone->is_completed ? 'bg-emerald-500' : 'bg-slate-200' }}"></span>
+                    @endunless
+                    <span class="relative z-10 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold
+                        {{ $milestone->is_completed ? 'bg-emerald-500 text-white' : ($isCurrent ? 'bg-primary text-white ring-4 ring-primary/15' : 'bg-white text-muted ring-2 ring-inset ring-slate-200') }}">
+                        @if($milestone->is_completed)
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
                         @else
-                        <span class="text-xs font-bold">{{ $i + 1 }}</span>
+                        {{ $loop->iteration }}
+                        @endif
+                    </span>
+                    <div class="flex-1 min-w-0 pt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <p class="text-sm font-medium {{ $milestone->is_completed ? 'text-dark' : ($isCurrent ? 'text-primary' : 'text-muted') }}">
+                            {{ $milestone->title }}
+                            @if($isCurrent)<span class="ml-1.5 badge-blue">In progress</span>@endif
+                        </p>
+                        @if($milestone->due_date)
+                        <span class="text-xs text-muted">Due {{ $milestone->due_date->format('M j, Y') }}</span>
                         @endif
                     </div>
-                    <p class="text-xs mt-2 text-center font-medium
-                        {{ $milestone->status === 'completed' ? 'text-green-600' :
-                           ($milestone->status === 'in_progress' ? 'text-primary' : 'text-muted') }}">
-                        {{ $milestone->title }}
-                    </p>
-                </div>
-                @if(!$loop->last)
-                <div class="flex-1 h-0.5 {{ $milestone->status === 'completed' ? 'bg-green-500' : 'bg-slate-200' }} mb-5 -mx-1"></div>
-                @endif
+                </li>
                 @endforeach
-            </div>
+            </ol>
         </div>
         @endif
 
         {{-- Activity --}}
         <div class="card">
-            <h3 class="font-semibold text-dark mb-4">Activity Log</h3>
+            <h3 class="card-title mb-5">Activity</h3>
             @if($project->activities->count() > 0)
-            <div class="space-y-3">
+            <ul class="space-y-5">
                 @foreach($project->activities as $activity)
-                <div class="flex items-start gap-3">
-                    <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span class="text-xs font-semibold text-primary">{{ substr($activity->creator->name, 0, 1) }}</span>
+                <li class="flex items-start gap-3">
+                    <span class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold flex items-center justify-center flex-shrink-0">
+                        {{ strtoupper(substr($activity->creator->name ?? '?', 0, 1)) }}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm text-nexatext break-words">{{ $activity->description }}</p>
+                        <p class="mt-0.5 text-xs text-muted">{{ $activity->creator->name ?? 'System' }} · <time datetime="{{ $activity->created_at->toIso8601String() }}" title="{{ $activity->created_at->format('M j, Y H:i') }}">{{ $activity->created_at->diffForHumans() }}</time></p>
                     </div>
-                    <div>
-                        <p class="text-sm text-nexatext">{{ $activity->description }}</p>
-                        <p class="text-xs text-muted">{{ $activity->creator->name }} • {{ $activity->created_at->format('d/m/Y H:i') }}</p>
-                    </div>
-                </div>
+                </li>
                 @endforeach
-            </div>
+            </ul>
             @else
-            <p class="text-sm text-muted text-center py-4">No activity logged yet.</p>
+            <p class="text-sm text-muted text-center py-6">No activity logged yet.</p>
             @endif
         </div>
     </div>
 
-    {{-- Sidebar --}}
-    <div class="space-y-6">
+    <aside class="space-y-6 min-w-0">
         {{-- Files --}}
         <div class="card">
-            <h3 class="font-semibold text-dark mb-4">Project Files</h3>
+            <div class="card-header">
+                <h3 class="card-title">Files</h3>
+                <a href="{{ route('client.documents.index') }}" class="card-link">Manage</a>
+            </div>
             @if($project->documents->count() > 0)
-            <div class="space-y-2">
+            <ul class="-mx-2 space-y-1">
                 @foreach($project->documents as $doc)
-                <div class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50">
-                    <div class="w-8 h-8 bg-slate-100 rounded flex items-center justify-center flex-shrink-0 text-xs font-bold text-muted uppercase">{{ $doc->file_type }}</div>
+                <li class="flex items-center gap-3 p-2 rounded-xl hover:bg-slate-50">
+                    <span class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0 text-[10px] font-bold text-slate-500 uppercase">{{ \Illuminate\Support\Str::limit($doc->file_type, 4, '') }}</span>
                     <div class="flex-1 min-w-0">
-                        <p class="text-xs font-medium text-nexatext truncate">{{ $doc->name }}</p>
+                        <p class="text-sm font-medium text-dark truncate">{{ $doc->name }}</p>
                         <p class="text-xs text-muted">{{ $doc->file_size_formatted }}</p>
                     </div>
-                    <a href="{{ route('client.documents.download', $doc) }}" class="text-primary hover:text-accent">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <a href="{{ route('client.documents.download', $doc) }}" class="btn-icon" title="Download {{ $doc->name }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
                     </a>
-                </div>
+                </li>
                 @endforeach
-            </div>
+            </ul>
             @else
-            <p class="text-sm text-muted">No files attached.</p>
+            <p class="text-sm text-muted">No files attached yet.</p>
             @endif
         </div>
 
         {{-- Invoices --}}
         @if($project->invoices->count() > 0)
         <div class="card">
-            <h3 class="font-semibold text-dark mb-4">Related Invoices</h3>
-            <div class="space-y-2">
+            <h3 class="card-title mb-4">Invoices</h3>
+            <ul class="-mx-2 space-y-1">
                 @foreach($project->invoices as $invoice)
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-nexatext">{{ $invoice->invoice_number }}</p>
-                        <p class="text-xs text-muted">KES {{ number_format($invoice->total_amount, 2) }}</p>
-                    </div>
-                    <a href="{{ route('client.invoices.show', $invoice) }}" class="text-xs text-primary hover:underline">View</a>
-                </div>
+                <li>
+                    <a href="{{ route('client.invoices.show', $invoice) }}" class="flex items-center justify-between gap-3 p-2 rounded-xl hover:bg-slate-50">
+                        <span class="min-w-0">
+                            <span class="block text-sm font-medium text-dark">{{ $invoice->invoice_number }}</span>
+                            <span class="block text-xs text-muted">KES {{ number_format($invoice->total, 2) }}</span>
+                        </span>
+                        {!! $invoice->status_badge !!}
+                    </a>
+                </li>
                 @endforeach
-            </div>
+            </ul>
         </div>
         @endif
 
         {{-- Help --}}
-        <div class="card bg-primary border-0 text-white">
-            <h3 class="font-semibold mb-2">Need Help?</h3>
-            <p class="text-white/80 text-sm mb-3">Contact our team for project-related questions.</p>
-            <a href="{{ route('client.messages.index') }}" class="block text-center py-2 bg-white text-primary font-semibold rounded-lg text-sm hover:bg-slate-100 transition-colors">Send Message</a>
+        <div class="rounded-2xl bg-gradient-to-br from-primary to-indigo-600 text-white p-6">
+            <h3 class="font-semibold">Questions about this project?</h3>
+            <p class="mt-1.5 text-sm text-blue-100">Our team usually replies within a few hours.</p>
+            <a href="{{ route('client.messages.index') }}" class="btn w-full mt-5 bg-white text-primary hover:bg-blue-50">Message the team</a>
         </div>
-    </div>
+    </aside>
 </div>
 
 @endsection

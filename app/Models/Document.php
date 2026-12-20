@@ -10,6 +10,15 @@ class Document extends Model
         'user_id', 'project_id', 'name', 'file_path', 'file_type', 'file_size',
     ];
 
+    /**
+     * Documents are stored privately; ones uploaded before that change still live on the public disk.
+     */
+    public function storageDisk(): \Illuminate\Filesystem\FilesystemAdapter
+    {
+        $local = \Illuminate\Support\Facades\Storage::disk('local');
+        return $local->exists($this->file_path) ? $local : \Illuminate\Support\Facades\Storage::disk('public');
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);

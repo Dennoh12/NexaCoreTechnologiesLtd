@@ -101,13 +101,13 @@ class NotificationService
         );
     }
 
-    public function notifyInvoicePaid(int $adminId, string $invoiceNumber, string $clientName): void
+    public function notifyInvoicePaid(int $invoiceId, string $invoiceNumber, string $clientName): void
     {
         $this->notifyAdmin(
             'Invoice Paid',
             "{$clientName} paid Invoice #{$invoiceNumber}.",
             'invoice',
-            route('admin.invoices.show', $adminId)
+            route('admin.invoices.show', $invoiceId)
         );
     }
 }

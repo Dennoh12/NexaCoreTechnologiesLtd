@@ -25,17 +25,16 @@ class DashboardController extends Controller
 
         $recentQuotes = Quote::latest()->take(5)->get();
 
+        // Grouped in PHP rather than with MONTH()/YEAR() so it runs on any database driver
         $monthlyRevenue = Invoice::where('status', 'paid')
-            ->selectRaw("MONTH(paid_at) as month, SUM(total) as total")
-            ->whereRaw("YEAR(paid_at) = ?", [now()->year])
-            ->groupByRaw("MONTH(paid_at)")
-            ->orderByRaw("MONTH(paid_at)")
-            ->get()
-            ->keyBy('month');
+            ->whereYear('paid_at', now()->year)
+            ->get(['paid_at', 'total'])
+            ->groupBy(fn ($invoice) => $invoice->paid_at->month)
+            ->map(fn ($invoices) => $invoices->sum('total'));
 
         $revenueData = [];
         for ($m = 1; $m <= 12; $m++) {
-            $revenueData[] = (float) ($monthlyRevenue->get($m)?->total ?? 0);
+            $revenueData[] = (float) ($monthlyRevenue->get($m) ?? 0);
         }
 
         $projectStatuses = Project::selectRaw('status, COUNT(*) as count')
