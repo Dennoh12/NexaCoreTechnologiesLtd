@@ -25,7 +25,7 @@
         <div class="absolute -bottom-40 -right-24 w-[26rem] h-[26rem] rounded-full bg-sky-500/20 blur-3xl"></div>
 
         <a href="{{ route('home') }}" class="relative inline-flex items-center gap-2.5">
-            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-sky-500 flex items-center justify-center shadow-lg shadow-primary/40"><span class="font-bold text-lg">N</span></span>
+            <x-brand-mark class="h-11" />
             <span class="font-bold text-xl tracking-tight">NexaCore<span class="text-sky-400">Tech</span></span>
         </a>
 
@@ -52,7 +52,7 @@
     <main class="relative flex flex-col min-h-screen bg-background lg:bg-white">
         <div class="flex items-center justify-between px-4 sm:px-8 h-16 lg:h-20">
             <a href="{{ route('home') }}" class="lg:invisible inline-flex items-center gap-2">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-sky-500 flex items-center justify-center shadow-md shadow-primary/30"><span class="text-white font-bold">N</span></span>
+                <x-brand-mark class="h-10" />
                 <span class="font-bold text-dark text-lg tracking-tight">NexaCore<span class="text-primary">Tech</span></span>
             </a>
             <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary">

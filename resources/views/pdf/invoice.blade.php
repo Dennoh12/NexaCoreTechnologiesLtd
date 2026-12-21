@@ -48,7 +48,7 @@
     {{-- Header --}}
     <div class="header">
         <div class="logo-block">
-            <div class="logo-icon"><span>N</span></div>
+            <img src="data:image/png;base64,{{ base64_encode(file_get_contents(public_path('images/logo-mark.png'))) }}" alt="" style="height: 48px; margin-bottom: 8px;">
             <div class="company-name">NexaCore Technologies Ltd</div>
             <div class="company-sub">Nairobi, Kenya | info@nexacoretech.co.ke</div>
             <div class="company-sub">+254 700 000 000</div>

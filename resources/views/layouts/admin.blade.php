@@ -60,9 +60,7 @@
        class="fixed inset-y-0 left-0 z-50 w-72 bg-dark flex flex-col transform transition-transform duration-300 ease-out lg:translate-x-0 -translate-x-full">
     <div class="h-16 flex items-center justify-between px-5 border-b border-white/5">
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-sky-500 flex items-center justify-center shadow-lg shadow-primary/30">
-                <span class="text-white font-bold">N</span>
-            </span>
+            <x-brand-mark class="h-10" />
             <span>
                 <span class="block font-bold text-white text-sm leading-tight">NexaCore</span>
                 <span class="block text-[11px] text-slate-400 leading-tight">Admin Console</span>

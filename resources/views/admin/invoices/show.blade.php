@@ -34,9 +34,7 @@
             {{-- Invoice Header --}}
             <div class="flex items-start justify-between mb-8">
                 <div>
-                    <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-3">
-                        <span class="text-white font-bold text-xl">N</span>
-                    </div>
+                    <x-brand-mark class="h-12 mb-3" />
                     <p class="font-bold text-dark text-lg">NexaCore Technologies Ltd</p>
                     <p class="text-sm text-muted">Nairobi, Kenya</p>
                     <p class="text-sm text-muted">info@nexacoretech.co.ke</p>

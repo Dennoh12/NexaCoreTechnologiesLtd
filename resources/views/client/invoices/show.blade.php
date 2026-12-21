@@ -30,7 +30,7 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between gap-6">
                     <div>
                         <div class="flex items-center gap-2.5">
-                            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-sky-500 text-white font-bold flex items-center justify-center">N</span>
+                            <x-brand-mark class="h-11" />
                             <span class="font-bold text-dark">NexaCore Technologies Ltd</span>
                         </div>
                         <p class="mt-3 text-sm text-muted">{{ $companyAddress }}</p>

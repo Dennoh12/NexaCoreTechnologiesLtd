@@ -27,7 +27,7 @@
                     '@id' => url('/') . '#organization',
                     'name' => $siteName,
                     'url' => url('/'),
-                    'logo' => asset('images/apple-touch-icon.png'),
+                    'logo' => asset('images/nexacore-logo-square.png'),
                     'image' => asset('images/og-default.png'),
                     'description' => $setting('about_short') ?: $metaDescription,
                     'slogan' => $setting('tagline') ?: null,
@@ -105,9 +105,7 @@
     <nav class="container-site">
         <div class="flex items-center justify-between h-16 lg:h-[72px]">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 flex-shrink-0" aria-label="NexaCore Technologies home">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-sky-500 flex items-center justify-center shadow-md shadow-primary/30">
-                    <span class="text-white font-bold text-lg">N</span>
-                </span>
+                <x-brand-mark class="h-10" />
                 <span class="font-bold text-dark text-lg tracking-tight">NexaCore<span class="text-primary">Tech</span></span>
             </a>
 
@@ -211,7 +209,7 @@
         <div class="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10">
             <div class="col-span-2 md:col-span-12 lg:col-span-4">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-sky-500 flex items-center justify-center"><span class="text-white font-bold text-lg">N</span></span>
+                    <x-brand-mark class="h-10" />
                     <span class="font-bold text-lg">NexaCore<span class="text-sky-400">Tech</span></span>
                 </a>
                 <p class="mt-4 text-slate-400 text-sm leading-relaxed max-w-sm">{{ $setting('about_short') ?: 'Empowering Kenyan businesses through cutting-edge technology solutions. Your trusted IT partner.' }}</p>

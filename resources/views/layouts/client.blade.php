@@ -35,9 +35,7 @@
        class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200/70 flex flex-col transform transition-transform duration-300 ease-out lg:translate-x-0 -translate-x-full">
     <div class="h-16 flex items-center justify-between px-5 border-b border-slate-100">
         <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-sky-500 flex items-center justify-center shadow-md shadow-primary/30">
-                <span class="text-white font-bold">N</span>
-            </span>
+            <x-brand-mark class="h-10" />
             <span class="font-bold text-dark">NexaCore<span class="text-primary">Tech</span></span>
         </a>
         <button @click="sidebarOpen = false" class="lg:hidden btn-icon -mr-2" aria-label="Close menu">

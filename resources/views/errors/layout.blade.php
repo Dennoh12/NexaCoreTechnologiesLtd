@@ -50,7 +50,7 @@
 <body>
     <main class="box">
         <a href="/" class="brand">
-            <span class="logo">N</span>
+            <img src="/images/logo-mark.png" alt="" width="48" height="40" style="height:40px;width:auto">
             <span class="name">NexaCore<span>Tech</span></span>
         </a>
         <p class="code">@yield('code')</p>
