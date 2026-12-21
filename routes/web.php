@@ -44,6 +44,7 @@ Route::get('/services', [ServicesController::class, 'index'])->name('services');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio');
 Route::get('/portfolio/{id}', [PortfolioController::class, 'show'])->name('portfolio.show');
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/feed', [SitemapController::class, 'feed'])->name('blog.feed');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::post('/blog/{slug}/comment', [BlogController::class, 'comment'])
     ->middleware(['throttle:5,1', 'honeypot'])->name('blog.comment');
@@ -54,6 +55,7 @@ Route::get('/quote', [QuoteController::class, 'index'])->name('quote');
 Route::post('/quote', [QuoteController::class, 'store'])
     ->middleware(['throttle:5,1', 'honeypot'])->name('quote.store');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 /*
 |--------------------------------------------------------------------------

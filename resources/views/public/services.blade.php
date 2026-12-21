@@ -1,7 +1,26 @@
 @extends('layouts.public')
 
 @section('title', 'Our Services')
-@section('description', 'Explore all IT services offered by NexaCore Technologies — web development, mobile apps, software, hosting, IT support, networking, and more.')
+@section('description', 'IT services in Nairobi and across Kenya: web development, mobile apps, custom software, web hosting, IT support, networking and cybersecurity from NexaCore Technologies.')
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'ItemList',
+    'name' => 'NexaCore Technologies services',
+    'itemListElement' => $services->values()->map(fn ($s, $i) => [
+        '@type' => 'ListItem',
+        'position' => $i + 1,
+        'item' => [
+            '@type' => 'Service',
+            'name' => $s->title,
+            'description' => $s->short_description ?: \Illuminate\Support\Str::limit(strip_tags((string) $s->description), 200),
+            'provider' => ['@id' => url('/') . '#organization'],
+            'areaServed' => ['@type' => 'Country', 'name' => 'Kenya'],
+        ],
+    ])->all(),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
 

@@ -2,6 +2,10 @@
 
 @section('title', 'Blog')
 @section('description', 'Tech tips, industry news and company updates from the NexaCore Technologies team.')
+{{-- Search and tag result pages are thin duplicates of the main listing: keep them out of the index but let crawlers follow the links. --}}
+@if(request()->filled('search') || request()->filled('tag'))
+@section('robots', 'noindex, follow')
+@endif
 
 @section('content')
 

@@ -1,5 +1,16 @@
 {{-- Dark hero used at the top of public inner pages.
      Params: $eyebrow, $title, $subtitle (optional), $crumbs (optional [label => url|null]) --}}
+@if(!empty($crumbs))
+@push('schema')
+@php
+    $crumbItems = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')]];
+    foreach ($crumbs as $label => $url) {
+        $crumbItems[] = array_filter(['@type' => 'ListItem', 'position' => count($crumbItems) + 1, 'name' => $label, 'item' => $url ?: url()->current()]);
+    }
+@endphp
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $crumbItems], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
+@endif
 <section class="page-hero">
     <div class="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)]"></div>
     <div class="absolute -top-32 -right-24 w-[28rem] h-[28rem] max-w-full rounded-full bg-primary/30 blur-[110px] pointer-events-none"></div>

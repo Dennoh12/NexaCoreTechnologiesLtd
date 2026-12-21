@@ -5,22 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
+        $setting = fn ($key, $default = '') => \App\Models\Setting::get($key, $default);
+        $siteName = 'NexaCore Technologies Ltd';
         $pageTitle = trim($__env->yieldContent('title'));
-        $fullTitle = $pageTitle && $pageTitle !== 'Home' ? $pageTitle . ' — NexaCore Technologies Ltd' : 'NexaCore Technologies Ltd — Empowering Businesses Through Technology';
+        $fullTitle = $pageTitle && $pageTitle !== 'Home' ? $pageTitle . ' — ' . $siteName : $siteName . ' — Web, Software & IT Solutions in Kenya';
         $metaDescription = trim($__env->yieldContent('description')) ?: "NexaCore Technologies Ltd — Kenya's trusted IT partner for web development, software development, mobile apps, hosting, IT support and more.";
+        // Self-referencing canonical; keep ?page=N so paginated pages aren't folded into page 1. Other query strings are dropped.
+        $page = (int) request()->query('page', 1);
+        $canonical = url()->current() . ($page > 1 ? '?page=' . $page : '');
+        $robots = trim($__env->yieldContent('robots')) ?: 'index, follow, max-image-preview:large, max-snippet:-1';
+        $ogImage = trim($__env->yieldContent('og_image')) ?: asset('images/og-default.png');
+        $ogType = trim($__env->yieldContent('og_type')) ?: 'website';
+
+        $sameAs = array_values(array_filter([$setting('social_facebook'), $setting('social_twitter'), $setting('social_linkedin'), $setting('social_instagram')]));
+        $twitterHandle = ($tw = $setting('social_twitter')) ? '@' . ltrim(parse_url($tw, PHP_URL_PATH) ?? '', '/') : null;
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                array_filter([
+                    '@type' => 'ProfessionalService',
+                    '@id' => url('/') . '#organization',
+                    'name' => $siteName,
+                    'url' => url('/'),
+                    'logo' => asset('images/apple-touch-icon.png'),
+                    'image' => asset('images/og-default.png'),
+                    'description' => $setting('about_short') ?: $metaDescription,
+                    'slogan' => $setting('tagline') ?: null,
+                    'email' => $setting('contact_email') ?: null,
+                    'telephone' => $setting('contact_phone') ?: null,
+                    'address' => array_filter([
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => $setting('address') ?: null,
+                        'addressLocality' => $setting('city') ?: 'Nairobi',
+                        'addressCountry' => 'KE',
+                    ]),
+                    'areaServed' => [['@type' => 'Country', 'name' => 'Kenya'], ['@type' => 'Place', 'name' => 'East Africa']],
+                    'priceRange' => 'KES',
+                    'sameAs' => $sameAs ?: null,
+                ]),
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/') . '#website',
+                    'url' => url('/'),
+                    'name' => $siteName,
+                    'inLanguage' => 'en-KE',
+                    'publisher' => ['@id' => url('/') . '#organization'],
+                ],
+            ],
+        ];
     @endphp
     <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $metaDescription }}">
+    <meta name="robots" content="{{ $robots }}">
     <meta name="theme-color" content="#0F172A">
-    <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:site_name" content="NexaCore Technologies Ltd">
+    <link rel="canonical" href="{{ $canonical }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:locale" content="en_KE">
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $metaDescription }}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ url()->current() }}">
-    @hasSection('og_image')<meta property="og:image" content="@yield('og_image')">@endif
+    <meta property="og:type" content="{{ $ogType }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="{{ $pageTitle && $pageTitle !== 'Home' ? $pageTitle : $siteName }}">
+    @stack('meta')
     <meta name="twitter:card" content="summary_large_image">
+    @if($twitterHandle && $twitterHandle !== '@')<meta name="twitter:site" content="{{ $twitterHandle }}">@endif
+    <meta name="twitter:title" content="{{ $fullTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ $siteName }} Blog" href="{{ route('blog.feed') }}">
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @stack('schema')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>

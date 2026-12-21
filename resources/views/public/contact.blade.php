@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Contact Us')
-@section('description', 'Get in touch with NexaCore Technologies. Call, email or send us a message — we respond within 24 hours.')
+@section('description', 'Contact NexaCore Technologies in Nairobi, Kenya. Call, email or send us a message about your website, software or IT project — we respond within 24 hours.')
 @section('hide_cta', true)
 
 @section('content')

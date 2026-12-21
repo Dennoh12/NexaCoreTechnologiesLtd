@@ -4,6 +4,34 @@
 @section('description', \Illuminate\Support\Str::limit($item->description, 155))
 @section('og_image', $item->thumbnail_url)
 
+@push('schema')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        array_filter([
+            '@type' => 'CreativeWork',
+            'name' => $item->title,
+            'url' => route('portfolio.show', $item->id),
+            'description' => \Illuminate\Support\Str::limit($item->description, 300),
+            'image' => $item->thumbnail_url,
+            'genre' => $item->category,
+            'keywords' => $item->technologies ? implode(', ', (array) $item->technologies) : null,
+            'dateCreated' => $item->completion_date?->toDateString(),
+            'creator' => ['@id' => url('/') . '#organization'],
+            'sameAs' => $item->live_url ?: null,
+        ]),
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Portfolio', 'item' => route('portfolio')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $item->title, 'item' => route('portfolio.show', $item->id)],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
+
 @section('content')
 
 <section class="page-hero">

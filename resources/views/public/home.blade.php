@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Home')
+@section('description', 'NexaCore Technologies is a Nairobi-based IT company building websites, custom software and mobile apps, plus hosting, IT support and cybersecurity for businesses across Kenya and East Africa.')
 
 @section('content')
 @php

@@ -3,6 +3,45 @@
 @section('title', $post->title)
 @section('description', \Illuminate\Support\Str::limit($post->excerpt ?: strip_tags($post->content), 155))
 @section('og_image', $post->featured_image_url)
+@section('og_type', 'article')
+
+@push('meta')
+    @if($post->published_at)<meta property="article:published_time" content="{{ $post->published_at->toAtomString() }}">@endif
+    <meta property="article:modified_time" content="{{ $post->updated_at->toAtomString() }}">
+    @if($post->category)<meta property="article:section" content="{{ $post->category->name }}">@endif
+    @foreach((array) $post->tags as $tag)<meta property="article:tag" content="{{ $tag }}">@endforeach
+@endpush
+
+@push('schema')
+<script type="application/ld+json">{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        array_filter([
+            '@type' => 'BlogPosting',
+            'mainEntityOfPage' => route('blog.show', $post->slug),
+            'headline' => \Illuminate\Support\Str::limit($post->title, 110, ''),
+            'description' => \Illuminate\Support\Str::limit($post->excerpt ?: strip_tags($post->content), 155),
+            'image' => [$post->featured_image_url],
+            'datePublished' => $post->published_at?->toAtomString(),
+            'dateModified' => $post->updated_at->toAtomString(),
+            'author' => ['@type' => 'Person', 'name' => $post->author->name],
+            'publisher' => ['@id' => url('/') . '#organization'],
+            'articleSection' => $post->category?->name,
+            'keywords' => $post->tags ? implode(', ', (array) $post->tags) : null,
+            'wordCount' => str_word_count(strip_tags($post->content)),
+            'inLanguage' => 'en-KE',
+        ]),
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => route('blog')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title, 'item' => route('blog.show', $post->slug)],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
 @php
