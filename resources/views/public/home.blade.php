@@ -8,19 +8,6 @@
     // Settings may already carry a "+" (e.g. "150+"); never double it.
     $plus = fn ($v) => str_ends_with((string) $v, '+') ? $v : $v . '+';
 
-    $serviceIcons = [
-        'Web Development'        => 'M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5',
-        'Software Development'   => 'M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z',
-        'Mobile App Development' => 'M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3',
-        'Web Hosting'            => 'M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z',
-        'IT Support'             => 'M16.712 4.33a9.027 9.027 0 011.652 1.306c.51.51.944 1.064 1.306 1.652M16.712 4.33l-3.448 4.138m3.448-4.138a9.014 9.014 0 00-9.424 0M19.67 7.288l-4.138 3.448m4.138-3.448a9.014 9.014 0 010 9.424m-4.138-5.976a3.736 3.736 0 00-.88-1.388 3.737 3.737 0 00-1.388-.88m2.268 2.268a3.765 3.765 0 010 2.528m-2.268-4.796a3.765 3.765 0 00-2.528 0m4.796 4.796c-.181.506-.475.982-.88 1.388a3.736 3.736 0 01-1.388.88m2.268-2.268l4.138 3.448m0 0a9.027 9.027 0 01-1.306 1.652c-.51.51-1.064.944-1.652 1.306m0 0l-3.448-4.138m3.448 4.138a9.014 9.014 0 01-9.424 0m5.976-4.138a3.765 3.765 0 01-2.528 0m0 0a3.736 3.736 0 01-1.388-.88 3.737 3.737 0 01-.88-1.388m2.268 2.268L7.288 19.67m0 0a9.024 9.024 0 01-1.652-1.306 9.027 9.027 0 01-1.306-1.652m0 0l4.138-3.448M4.33 16.712a9.014 9.014 0 010-9.424m4.138 5.976a3.765 3.765 0 010-2.528m0 0c.181-.506.475-.982.88-1.388a3.736 3.736 0 011.388-.88m-2.268 2.268L4.33 7.288m6.406 1.18L7.288 4.33m0 0a9.024 9.024 0 00-1.652 1.306A9.025 9.025 0 004.33 7.288',
-        'Networking'             => 'M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418',
-        'UI/UX Design'           => 'M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42',
-        'Cybersecurity'          => 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z',
-        'Database Management'    => 'M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125',
-        'Cloud Solutions'        => 'M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z',
-    ];
-    $defaultIcon = 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z';
     $homeServices = $services->take(6);
 @endphp
 
@@ -29,6 +16,7 @@
     <div class="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
     <div class="absolute -top-40 -left-40 w-[36rem] h-[36rem] max-w-[120vw] rounded-full bg-blue-700/30 blur-[120px] pointer-events-none"></div>
     <div class="absolute -bottom-48 -right-32 w-[32rem] h-[32rem] max-w-[120vw] rounded-full bg-primary/25 blur-[120px] pointer-events-none"></div>
+    <canvas class="nx-waves" data-nx-waves aria-hidden="true"></canvas>
 
     <div class="relative container-site pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">
         <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -68,68 +56,84 @@
                 </dl>
             </div>
 
-            {{-- Visual (tablet + desktop) --}}
+            {{-- Visual (tablet + desktop): rotating featured projects --}}
             <div class="hidden md:block lg:col-span-5">
                 <div class="relative max-w-md mx-auto">
                     <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/30 to-cyan-400/10 blur-2xl"></div>
-                    <div class="relative rounded-3xl bg-white/[0.06] ring-1 ring-white/10 backdrop-blur-xl p-6 shadow-2xl">
-                        <div class="flex items-center justify-between">
-                            <p class="text-xs font-semibold uppercase tracking-widest text-slate-400">What we build</p>
-                            <span class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70"></span></span>
+                    @if($portfolio->isNotEmpty())
+                    <div class="nx-pc relative" x-data="nxProjectCard({{ $portfolio->count() }})" @mouseenter="hover = true" @mouseleave="hover = false" :class="{ 'is-paused': hover }"
+                         role="region" aria-roledescription="carousel" aria-label="Featured projects">
+                        <div class="nx-pc-head">
+                            <p class="nx-pc-eyebrow"><span class="nx-pc-live"></span>Featured project</p>
+                            <p class="nx-pc-count"><span x-text="String(i + 1).padStart(2, '0')">01</span> / {{ str_pad($portfolio->count(), 2, '0', STR_PAD_LEFT) }}</p>
                         </div>
-                        <div class="mt-5 grid grid-cols-2 gap-3">
-                            @foreach([
-                                ['Web Development', 'text-blue-300 bg-blue-500/15'],
-                                ['Mobile App Development', 'text-violet-300 bg-violet-500/15'],
-                                ['Cloud Solutions', 'text-cyan-300 bg-cyan-500/15'],
-                                ['Cybersecurity', 'text-emerald-300 bg-emerald-500/15'],
-                                ['UI/UX Design', 'text-pink-300 bg-pink-500/15'],
-                                ['IT Support', 'text-orange-300 bg-orange-500/15'],
-                            ] as [$label, $color])
-                            <div class="flex items-center gap-3 rounded-xl bg-white/[0.03] ring-1 ring-white/5 p-3">
-                                <span class="w-9 h-9 rounded-lg {{ $color }} flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $serviceIcons[$label] }}"/></svg>
-                                </span>
-                                <span class="text-sm font-medium text-slate-200 leading-tight">{{ str_replace(' Development', '', $label) }}</span>
-                            </div>
+                        <div class="nx-pc-stage">
+                            @foreach($portfolio as $item)
+                            <article class="nx-pc-slide {{ $loop->first ? 'is-active' : '' }}" :class="{ 'is-active': i === {{ $loop->index }} }"
+                                     aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $loop->count }}" :aria-hidden="i !== {{ $loop->index }}">
+                                <a href="{{ route('portfolio.show', $item->id) }}" class="nx-pc-media" :tabindex="i === {{ $loop->index }} ? 0 : -1">
+                                    <img src="{{ $item->thumbnail_url }}" alt="{{ $item->title }}" {{ $loop->first ? '' : 'loading=lazy' }}
+                                         onerror="this.src='https://placehold.co/800x500/1D4ED8/white?text={{ urlencode($item->title) }}'">
+                                    <span class="nx-pc-badge">{{ $item->category }}</span>
+                                </a>
+                                <div class="nx-pc-body">
+                                    <h3 class="nx-pc-title">{{ $item->title }}</h3>
+                                    @if($item->client_name)<p class="nx-pc-client">For {{ $item->client_name }}</p>@endif
+                                    <p class="nx-pc-desc">{{ \Illuminate\Support\Str::limit($item->description, 110) }}</p>
+                                    <a href="{{ route('portfolio.show', $item->id) }}" class="nx-pc-link" :tabindex="i === {{ $loop->index }} ? 0 : -1">
+                                        View project
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                    </a>
+                                </div>
+                                <span class="nx-pc-progress" @animationend="i === {{ $loop->index }} && next()"></span>
+                            </article>
                             @endforeach
                         </div>
-                        <div class="mt-4 flex items-center gap-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-transparent ring-1 ring-emerald-400/20 p-4">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
-                            </span>
-                            <div class="min-w-0">
-                                <p class="text-sm font-semibold text-white">{{ $plus($stats['projects']) }} projects shipped</p>
-                                <p class="text-xs text-slate-400">Across Kenya &amp; East Africa</p>
-                            </div>
-                            <div class="ml-auto hidden sm:flex -space-x-2">
-                                @foreach(['B', 'M', 'J', 'A'] as $initial)
-                                <span class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 ring-2 ring-[#0b1526] flex items-center justify-center text-xs font-bold">{{ $initial }}</span>
+                        <div class="nx-pc-foot">
+                            <div class="nx-pc-dots">
+                                @foreach($portfolio as $item)
+                                <button type="button" class="{{ $loop->first ? 'is-active' : '' }}" :class="{ 'is-active': i === {{ $loop->index }} }" @click="go({{ $loop->index }})" aria-label="Show project {{ $loop->iteration }}"></button>
                                 @endforeach
+                            </div>
+                            <div class="nx-pc-arrows">
+                                <button type="button" @click="prev()" aria-label="Previous project"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></button>
+                                <button type="button" @click="next()" aria-label="Next project"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+                            </div>
+                        </div>
+                        <div class="nx-pc-stat">
+                            <span class="nx-pc-stat-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg></span>
+                            <div>
+                                <p class="nx-pc-stat-title">{{ $plus($stats['projects']) }} projects shipped</p>
+                                <p class="nx-pc-stat-sub">Across Kenya &amp; East Africa</p>
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-{{-- ───────── Trust strip ───────── --}}
-<section class="border-b border-slate-100 bg-white">
-    <div class="container-site py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-        @foreach([
-            ['M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z', 'Certified experts'],
-            ['M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z', 'On-time delivery'],
-            ['M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z', '24/7 support'],
-        ] as [$icon, $label])
-        <div class="flex items-center justify-center gap-2.5 text-slate-600 font-medium">
-            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icon }}"/></svg>
-            {{ $label }}
-        </div>
+{{-- ───────── Technology marquee ───────── --}}
+@php $techLogos = require resource_path('data/tech-logos.php'); @endphp
+<section class="nx-tech border-b border-slate-100 bg-white" aria-label="Technologies we build with">
+    <p class="nx-tech-label">Technologies we build with</p>
+    <div class="nx-tech-viewport">
+        @foreach([false, true] as $copy)
+        <ul class="nx-tech-track" @if($copy) aria-hidden="true" @endif>
+            @foreach($techLogos as [$name, $path])
+            <li class="nx-tech-item">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="{{ $path }}"/></svg>
+                <span>{{ $name }}</span>
+            </li>
+            @endforeach
+        </ul>
         @endforeach
     </div>
 </section>
+
+@include('partials.home-effects')
 
 {{-- ───────── Featured work ───────── --}}
 @if($portfolio->count() > 0)
