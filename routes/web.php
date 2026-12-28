@@ -9,6 +9,7 @@ use App\Http\Controllers\Public\BlogController;
 use App\Http\Controllers\Public\ContactController;
 use App\Http\Controllers\Public\QuoteController;
 use App\Http\Controllers\Public\SitemapController;
+use App\Http\Controllers\Public\ChatController;
 use App\Http\Controllers\Client\DashboardController as ClientDashboard;
 use App\Http\Controllers\Client\ProjectController as ClientProject;
 use App\Http\Controllers\Client\MessageController as ClientMessage;
@@ -54,6 +55,8 @@ Route::post('/contact', [ContactController::class, 'store'])
 Route::get('/quote', [QuoteController::class, 'index'])->name('quote');
 Route::post('/quote', [QuoteController::class, 'store'])
     ->middleware(['throttle:5,1', 'honeypot'])->name('quote.store');
+Route::post('/chat', [ChatController::class, 'send'])
+    ->middleware('throttle:15,1')->name('chat.send');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 

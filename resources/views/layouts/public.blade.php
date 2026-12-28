@@ -295,6 +295,8 @@
     </div>
 </footer>
 
+@include('partials.support-widget')
+
 @stack('scripts')
 </body>
 </html>
