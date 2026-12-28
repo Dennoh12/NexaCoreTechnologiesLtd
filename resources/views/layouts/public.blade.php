@@ -8,8 +8,8 @@
         $setting = fn ($key, $default = '') => \App\Models\Setting::get($key, $default);
         $siteName = 'NexaCore Technologies Ltd';
         $pageTitle = trim($__env->yieldContent('title'));
-        $fullTitle = $pageTitle && $pageTitle !== 'Home' ? $pageTitle . ' — ' . $siteName : $siteName . ' — Web, Software & IT Solutions in Kenya';
-        $metaDescription = trim($__env->yieldContent('description')) ?: "NexaCore Technologies Ltd — Kenya's trusted IT partner for web development, software development, mobile apps, hosting, IT support and more.";
+        $fullTitle = $pageTitle && $pageTitle !== 'Home' ? $pageTitle . ' | ' . $siteName : $siteName . ' | Web, Software & IT Solutions in Kenya';
+        $metaDescription = trim($__env->yieldContent('description')) ?: "NexaCore Technologies Ltd, Kenya's trusted IT partner for web development, software development, mobile apps, hosting, IT support and more.";
         // Self-referencing canonical; keep ?page=N so paginated pages aren't folded into page 1. Other query strings are dropped.
         $page = (int) request()->query('page', 1);
         $canonical = url()->current() . ($page > 1 ? '?page=' . $page : '');

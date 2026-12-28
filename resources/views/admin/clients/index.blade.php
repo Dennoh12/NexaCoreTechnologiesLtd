@@ -51,8 +51,8 @@
                             </div>
                         </div>
                     </td>
-                    <td class="table-td text-sm">{{ $client->company_name ?? '—' }}</td>
-                    <td class="table-td text-sm">{{ $client->phone ?? '—' }}</td>
+                    <td class="table-td text-sm">{{ $client->company_name ?? 'N/A' }}</td>
+                    <td class="table-td text-sm">{{ $client->phone ?? 'N/A' }}</td>
                     <td class="table-td">
                         <span class="badge-blue">{{ $client->projects_count }} project{{ $client->projects_count !== 1 ? 's' : '' }}</span>
                     </td>

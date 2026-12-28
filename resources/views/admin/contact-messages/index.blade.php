@@ -45,7 +45,7 @@
                         {{ $message->name }}
                     </td>
                     <td class="table-td text-sm">{{ $message->email }}</td>
-                    <td class="table-td text-xs text-muted">{{ $message->service ?? '—' }}</td>
+                    <td class="table-td text-xs text-muted">{{ $message->service ?? 'N/A' }}</td>
                     <td class="table-td text-xs text-muted max-w-xs">{{ \Illuminate\Support\Str::limit($message->message, 60) }}</td>
                     <td class="table-td text-xs text-muted">{{ $message->created_at->format('d M Y') }}</td>
                     <td class="table-td">

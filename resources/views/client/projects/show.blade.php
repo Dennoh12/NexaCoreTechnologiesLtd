@@ -37,11 +37,11 @@
     <dl class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 lg:grid-cols-4 gap-5">
         <div>
             <dt class="text-xs text-muted">Start date</dt>
-            <dd class="mt-1 text-sm font-semibold text-dark">{{ $project->start_date?->format('M j, Y') ?? '—' }}</dd>
+            <dd class="mt-1 text-sm font-semibold text-dark">{{ $project->start_date?->format('M j, Y') ?? 'N/A' }}</dd>
         </div>
         <div>
             <dt class="text-xs text-muted">Deadline</dt>
-            <dd class="mt-1 text-sm font-semibold {{ $overdue ? 'text-red-600' : 'text-dark' }}">{{ $project->deadline?->format('M j, Y') ?? '—' }}</dd>
+            <dd class="mt-1 text-sm font-semibold {{ $overdue ? 'text-red-600' : 'text-dark' }}">{{ $project->deadline?->format('M j, Y') ?? 'N/A' }}</dd>
         </div>
         <div>
             <dt class="text-xs text-muted">Milestones</dt>

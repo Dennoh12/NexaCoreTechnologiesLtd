@@ -63,7 +63,7 @@
                     <p class="text-xs text-muted uppercase tracking-wide mb-2">Invoice Details</p>
                     <div class="space-y-1 text-sm">
                         <div class="flex justify-between gap-4"><span class="text-muted">Issue Date</span><span class="text-dark">{{ $invoice->issue_date->format('d M Y') }}</span></div>
-                        <div class="flex justify-between gap-4"><span class="text-muted">Due Date</span><span class="text-dark">{{ $invoice->due_date ? $invoice->due_date->format('d M Y') : '—' }}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-muted">Due Date</span><span class="text-dark">{{ $invoice->due_date ? $invoice->due_date->format('d M Y') : 'N/A' }}</span></div>
                         @if($invoice->project)
                         <div class="flex justify-between gap-4"><span class="text-muted">Project</span><span class="text-dark">{{ $invoice->project->title }}</span></div>
                         @endif

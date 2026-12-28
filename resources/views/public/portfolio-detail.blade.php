@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $item->title . ' — Portfolio')
+@section('title', $item->title . ' | Portfolio')
 @section('description', \Illuminate\Support\Str::limit($item->description, 155))
 @section('og_image', $item->thumbnail_url)
 

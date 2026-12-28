@@ -62,7 +62,7 @@
                         </div>
                     </td>
                     <td class="table-td text-xs text-muted">
-                        {{ $project->deadline ? $project->deadline->format('d M Y') : '—' }}
+                        {{ $project->deadline ? $project->deadline->format('d M Y') : 'N/A' }}
                     </td>
                     <td class="table-td">
                         <div class="flex items-center gap-2">

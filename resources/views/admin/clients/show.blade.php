@@ -62,11 +62,11 @@
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Phone</dt>
-                    <dd class="text-dark font-medium">{{ $client->phone ?? '—' }}</dd>
+                    <dd class="text-dark font-medium">{{ $client->phone ?? 'N/A' }}</dd>
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Company</dt>
-                    <dd class="text-dark font-medium">{{ $client->company_name ?? '—' }}</dd>
+                    <dd class="text-dark font-medium">{{ $client->company_name ?? 'N/A' }}</dd>
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Member Since</dt>
@@ -148,7 +148,7 @@
                     <td class="table-td font-medium text-sm">{{ $invoice->invoice_number }}</td>
                     <td class="table-td text-sm">KES {{ number_format($invoice->total, 0) }}</td>
                     <td class="table-td">{!! $invoice->status_badge !!}</td>
-                    <td class="table-td text-xs text-muted">{{ $invoice->due_date ? $invoice->due_date->format('d M Y') : '—' }}</td>
+                    <td class="table-td text-xs text-muted">{{ $invoice->due_date ? $invoice->due_date->format('d M Y') : 'N/A' }}</td>
                     <td class="table-td"><a href="{{ route('admin.invoices.show', $invoice) }}" class="text-primary text-xs font-medium">View</a></td>
                 </tr>
                 @endforeach

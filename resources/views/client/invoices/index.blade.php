@@ -33,7 +33,7 @@
                         <a href="{{ route('client.invoices.show', $invoice) }}" class="font-semibold text-dark hover:text-primary whitespace-nowrap">{{ $invoice->invoice_number }}</a>
                         <div class="mt-1 sm:hidden">{!! $invoice->status_badge !!}</div>
                     </td>
-                    <td class="table-td hidden md:table-cell text-muted">{{ \Illuminate\Support\Str::limit($invoice->project?->title ?? '—', 32) }}</td>
+                    <td class="table-td hidden md:table-cell text-muted">{{ \Illuminate\Support\Str::limit($invoice->project?->title ?? 'N/A', 32) }}</td>
                     <td class="table-td hidden sm:table-cell whitespace-nowrap {{ $late ? 'text-red-600 font-medium' : 'text-muted' }}">{{ $invoice->due_date->format('M j, Y') }}</td>
                     <td class="table-td text-right font-semibold text-dark whitespace-nowrap">
                         <span class="text-xs font-medium text-muted">KES</span> {{ number_format($invoice->total, 2) }}

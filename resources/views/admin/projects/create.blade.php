@@ -28,7 +28,7 @@
                         <option value="">Select client...</option>
                         @foreach($clients as $client)
                         <option value="{{ $client->id }}" {{ (old('client_id', request('client')) == $client->id) ? 'selected' : '' }}>
-                            {{ $client->name }}{{ $client->company_name ? ' — '.$client->company_name : '' }}
+                            {{ $client->name }}{{ $client->company_name ? ' ('.$client->company_name.')' : '' }}
                         </option>
                         @endforeach
                     </select>

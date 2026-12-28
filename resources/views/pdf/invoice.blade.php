@@ -130,7 +130,7 @@
     @endif
 
     <div class="footer">
-        <p>Thank you for your business! — NexaCore Technologies Ltd | Nairobi, Kenya</p>
+        <p>Thank you for your business! | NexaCore Technologies Ltd | Nairobi, Kenya</p>
         <p>Questions? Contact us at info@nexacoretech.co.ke or +254 700 000 000</p>
     </div>
 </div>

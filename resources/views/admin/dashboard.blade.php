@@ -65,7 +65,7 @@
 <div class="grid lg:grid-cols-3 gap-6 mb-6">
     {{-- Revenue Chart --}}
     <div class="lg:col-span-2 card min-w-0">
-        <h3 class="font-semibold text-dark mb-4">Monthly Revenue — {{ date('Y') }}</h3>
+        <h3 class="font-semibold text-dark mb-4">Monthly Revenue {{ date('Y') }}</h3>
         <div class="relative h-64 sm:h-72"><canvas id="revenueChart"></canvas></div>
     </div>
 

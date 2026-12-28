@@ -114,15 +114,15 @@
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Start Date</dt>
-                    <dd class="text-dark">{{ $project->start_date ? $project->start_date->format('d M Y') : '—' }}</dd>
+                    <dd class="text-dark">{{ $project->start_date ? $project->start_date->format('d M Y') : 'N/A' }}</dd>
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Deadline</dt>
-                    <dd class="text-dark">{{ $project->deadline ? $project->deadline->format('d M Y') : '—' }}</dd>
+                    <dd class="text-dark">{{ $project->deadline ? $project->deadline->format('d M Y') : 'N/A' }}</dd>
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Budget</dt>
-                    <dd class="text-dark font-medium">{{ $project->budget ? 'KES '.number_format($project->budget,0) : '—' }}</dd>
+                    <dd class="text-dark font-medium">{{ $project->budget ? 'KES '.number_format($project->budget,0) : 'N/A' }}</dd>
                 </div>
                 <div class="flex justify-between text-sm">
                     <dt class="text-muted">Created</dt>

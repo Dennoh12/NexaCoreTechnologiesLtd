@@ -44,12 +44,12 @@
         <dl class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-4 text-sm">
             <div>
                 <dt class="text-xs text-muted">Start date</dt>
-                <dd class="mt-0.5 font-medium text-dark">{{ $project->start_date?->format('M j, Y') ?? '—' }}</dd>
+                <dd class="mt-0.5 font-medium text-dark">{{ $project->start_date?->format('M j, Y') ?? 'N/A' }}</dd>
             </div>
             <div>
                 <dt class="text-xs text-muted">Deadline</dt>
                 <dd class="mt-0.5 font-medium {{ $overdue ? 'text-red-600' : 'text-dark' }}">
-                    {{ $project->deadline?->format('M j, Y') ?? '—' }}
+                    {{ $project->deadline?->format('M j, Y') ?? 'N/A' }}
                     @if($overdue)<span class="text-xs font-normal">(overdue)</span>@endif
                 </dd>
             </div>

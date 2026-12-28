@@ -133,7 +133,7 @@
                         @error('phone') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <button type="submit" class="btn-success w-full py-3">Send payment request</button>
-                    <p class="text-xs text-muted leading-relaxed">You'll get a prompt on your phone — enter your M-Pesa PIN to complete the payment. This page updates once we receive confirmation.</p>
+                    <p class="text-xs text-muted leading-relaxed">You'll get a prompt on your phone. Enter your M-Pesa PIN to complete the payment. This page updates once we receive confirmation.</p>
                 </form>
             </div>
             @else

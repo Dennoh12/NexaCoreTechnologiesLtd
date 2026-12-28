@@ -18,7 +18,7 @@ class SettingsSeeder extends Seeder
             'contact_email'       => 'info@nexacoretech.co.ke',
             'contact_phone'       => '+254 700 000 000',
             'address'             => 'NexaCore House, Westlands',
-            'business_hours'      => "Mon–Fri: 8am – 6pm\nSat: 9am – 2pm",
+            'business_hours'      => "Mon to Fri: 8am to 6pm\nSat: 9am to 2pm",
             'city'                => 'Nairobi',
             'country'             => 'Kenya',
             'social_facebook'     => 'https://facebook.com/nexacoretech',

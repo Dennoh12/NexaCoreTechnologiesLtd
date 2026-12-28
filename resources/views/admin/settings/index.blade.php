@@ -78,7 +78,7 @@
             </div>
             <div>
                 <label class="label">Business Hours</label>
-                <textarea name="business_hours" rows="3" class="input" placeholder="Mon–Fri: 8am – 6pm&#10;Sat: 9am – 2pm">{{ old('business_hours', Setting::get('business_hours')) }}</textarea>
+                <textarea name="business_hours" rows="3" class="input" placeholder="Mon to Fri: 8am to 6pm&#10;Sat: 9am to 2pm">{{ old('business_hours', Setting::get('business_hours')) }}</textarea>
                 <p class="text-xs text-muted mt-1">Shown in the website footer. Each line is displayed separately.</p>
             </div>
         </div>

@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Portfolio')
-@section('description', 'Explore our portfolio of completed projects — websites, mobile apps, software systems, and IT infrastructure.')
+@section('description', 'Explore our portfolio of completed projects: websites, mobile apps, software systems, and IT infrastructure.')
 
 @section('content')
 

@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#1D4ED8">
-    <title>@yield('title', 'Client Portal') — NexaCore Technologies</title>
+    <title>@yield('title', 'Client Portal') | NexaCore Technologies</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')

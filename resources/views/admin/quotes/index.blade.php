@@ -52,7 +52,7 @@
                     <td class="table-td text-xs text-muted max-w-xs">
                         {{ implode(', ', array_slice($quote->services, 0, 3)) }}{{ count($quote->services) > 3 ? '...' : '' }}
                     </td>
-                    <td class="table-td text-sm">{{ $quote->budget ?? '—' }}</td>
+                    <td class="table-td text-sm">{{ $quote->budget ?? 'N/A' }}</td>
                     <td class="table-td">{!! $quote->status_badge !!}</td>
                     <td class="table-td text-xs text-muted">{{ $quote->created_at->format('d M Y') }}</td>
                     <td class="table-td">

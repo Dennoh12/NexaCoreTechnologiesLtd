@@ -27,7 +27,7 @@
 @include('partials.page-hero', [
     'eyebrow' => 'What we offer',
     'title' => 'Services that move your business forward',
-    'subtitle' => 'Comprehensive technology solutions tailored to your goals — designed, built and supported by one dedicated team.',
+    'subtitle' => 'Comprehensive technology solutions tailored to your goals, designed, built and supported by one dedicated team.',
     'crumbs' => ['Services' => null],
 ])
 

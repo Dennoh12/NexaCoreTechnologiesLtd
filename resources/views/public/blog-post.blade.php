@@ -132,7 +132,7 @@
             @endforeach
         </ul>
         @else
-        <p class="mt-3 text-muted">No comments yet — be the first to share your thoughts.</p>
+        <p class="mt-3 text-muted">No comments yet. Be the first to share your thoughts.</p>
         @endif
 
         <div class="card mt-8 lg:p-8">

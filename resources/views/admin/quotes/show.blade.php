@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Quote — ' . $quote->name)
+@section('title', 'Quote | ' . $quote->name)
 @section('page-title', 'Quote Request')
 
 @section('content')

@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0F172A">
-    <title>@yield('title', 'Admin Panel') — NexaCore Admin</title>
+    <title>@yield('title', 'Admin Panel') | NexaCore Admin</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')

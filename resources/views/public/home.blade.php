@@ -35,7 +35,7 @@
             <div class="lg:col-span-7 text-center lg:text-left">
                 <span class="inline-flex items-center gap-2 rounded-full bg-white/5 ring-1 ring-white/10 px-3.5 py-1.5 text-xs sm:text-sm text-slate-300">
                     <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
-                    Now booking projects for {{ now()->format('Y') }}
+                    Now booking projects for {{ now()->month >= 10 ? now()->year + 1 : now()->year }}
                 </span>
 
                 <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight">
@@ -44,7 +44,7 @@
                 </h1>
 
                 <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-400 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                    World-class websites, mobile apps, software and IT infrastructure — built for Kenyan businesses to grow and compete globally.
+                    World-class websites, mobile apps, software and IT infrastructure, built for Kenyan businesses to grow and compete globally.
                 </p>
 
                 <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
@@ -138,7 +138,7 @@
             <div class="max-w-2xl">
                 <span class="eyebrow">What we do</span>
                 <h2 class="section-title mt-3">Services built around your growth</h2>
-                <p class="section-subtitle">End-to-end IT solutions — from your first website to enterprise-grade infrastructure.</p>
+                <p class="section-subtitle">End-to-end IT solutions, from your first website to enterprise-grade infrastructure.</p>
             </div>
             <a href="{{ route('services') }}" class="btn-secondary self-start md:self-auto">
                 All services
@@ -176,7 +176,7 @@
             <div class="lg:col-span-7">
                 <span class="eyebrow">Why NexaCore</span>
                 <h2 class="section-title mt-3">A technology partner, not just a vendor</h2>
-                <p class="section-subtitle">We stay with you after launch — measuring results, improving and supporting your team as you grow.</p>
+                <p class="section-subtitle">We stay with you after launch, measuring results, improving and supporting your team as you grow.</p>
 
                 <div class="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
                     @foreach([
@@ -283,7 +283,7 @@
             @foreach([
                 ['Grace Wambui', 'CEO, ShopFast Kenya', 'NexaCore transformed our entire e-commerce operation. They built our platform from scratch in just 6 weeks, and sales grew by 180% in the first quarter.'],
                 ['James Otieno', 'Director, SafariTours Ltd', 'Outstanding IT support and networking. They configured our office network and set up a secure remote-work environment seamlessly. A highly professional team.'],
-                ['Amina Hassan', 'Founder, HealthTrack App', 'The mobile app they developed exceeded all expectations — clean design, fast performance, and they were reachable throughout the whole process.'],
+                ['Amina Hassan', 'Founder, HealthTrack App', 'The mobile app they developed exceeded all expectations. Clean design, fast performance, and they were reachable throughout the whole process.'],
             ] as [$name, $role, $quote])
             <figure class="card flex flex-col">
                 <div class="flex gap-0.5 text-amber-400">

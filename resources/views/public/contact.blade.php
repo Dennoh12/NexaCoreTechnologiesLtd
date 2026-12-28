@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('title', 'Contact Us')
-@section('description', 'Contact NexaCore Technologies in Nairobi, Kenya. Call, email or send us a message about your website, software or IT project — we respond within 24 hours.')
+@section('description', 'Contact NexaCore Technologies in Nairobi, Kenya. Call, email or send us a message about your website, software or IT project. We respond within 24 hours.')
 @section('hide_cta', true)
 
 @section('content')
@@ -10,7 +10,7 @@
     $phone = $setting('contact_phone', '+254 700 000 000');
     $email = $setting('contact_email', 'info@nexacoretech.co.ke');
     $address = collect([$setting('address'), $setting('city'), $setting('country')])->filter()->implode(', ') ?: 'Nairobi, Kenya';
-    $hours = $setting('business_hours', "Mon–Fri: 8:00am – 6:00pm\nSaturday: 9:00am – 2:00pm");
+    $hours = $setting('business_hours', "Mon to Fri: 8:00am to 6:00pm\nSaturday: 9:00am to 2:00pm");
     $waNumber = preg_replace('/\D+/', '', $phone);
     $err = 'mt-1.5 text-xs font-medium text-red-600';
 @endphp

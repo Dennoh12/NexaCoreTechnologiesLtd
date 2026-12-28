@@ -66,11 +66,11 @@
                     <td class="table-td">
                         <a href="{{ route('admin.clients.show', $invoice->client) }}" class="text-sm text-primary hover:underline">{{ $invoice->client->name }}</a>
                     </td>
-                    <td class="table-td text-sm text-muted">{{ $invoice->project?->title ?? '—' }}</td>
+                    <td class="table-td text-sm text-muted">{{ $invoice->project?->title ?? 'N/A' }}</td>
                     <td class="table-td font-medium text-sm">KES {{ number_format($invoice->total, 0) }}</td>
                     <td class="table-td">{!! $invoice->status_badge !!}</td>
                     <td class="table-td text-xs text-muted {{ $invoice->status === 'overdue' ? 'text-red-500 font-medium' : '' }}">
-                        {{ $invoice->due_date ? $invoice->due_date->format('d M Y') : '—' }}
+                        {{ $invoice->due_date ? $invoice->due_date->format('d M Y') : 'N/A' }}
                     </td>
                     <td class="table-td">
                         <div class="flex items-center gap-2">

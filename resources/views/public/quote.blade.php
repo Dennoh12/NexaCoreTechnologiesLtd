@@ -8,15 +8,15 @@
 @php
     $err = 'mt-1.5 text-xs font-medium text-red-600';
     $selectedServices = old('services', request('service') ? [request('service')] : []);
-    $budgets = ['Under KES 50,000', 'KES 50,000 – 150,000', 'KES 150,000 – 500,000', 'KES 500,000 – 1,000,000', 'Over KES 1,000,000'];
-    $timelines = ['ASAP (Under 2 weeks)', '2–4 weeks', '1–3 months', '3–6 months', '6+ months', 'Flexible'];
+    $budgets = ['Under KES 50,000', 'KES 50,000 to 150,000', 'KES 150,000 to 500,000', 'KES 500,000 to 1,000,000', 'Over KES 1,000,000'];
+    $timelines = ['ASAP (Under 2 weeks)', '2 to 4 weeks', '1 to 3 months', '3 to 6 months', '6+ months', 'Flexible'];
     $sources = ['Google Search', 'Social Media', 'Referral / Friend', 'LinkedIn', 'Event / Conference', 'Other'];
 @endphp
 
 @include('partials.page-hero', [
     'eyebrow' => 'Free consultation',
     'title' => 'Get a free project quote',
-    'subtitle' => "Tell us what you need. We'll review it and send a detailed quote with timelines within 24 hours — no obligation.",
+    'subtitle' => "Tell us what you need. We'll review it and send a detailed quote with timelines within 24 hours, with no obligation.",
     'crumbs' => ['Get a quote' => null],
 ])
 
@@ -127,7 +127,7 @@
                 <h3 class="card-title">What happens next?</h3>
                 <ol class="mt-5 space-y-5">
                     @foreach([
-                        ['We review your request', 'A specialist reads through your requirements — usually the same day.'],
+                        ['We review your request', 'A specialist reads through your requirements, usually the same day.'],
                         ['We send a detailed quote', 'Clear scope, pricing and timeline within 24 hours.'],
                         ['Kick-off call', "If you're happy, we schedule a call and get started."],
                     ] as [$title, $desc])

@@ -81,7 +81,7 @@
                             </div>
                         </div>
                     </td>
-                    <td class="table-td hidden md:table-cell whitespace-nowrap text-muted">{{ \Illuminate\Support\Str::limit($doc->project?->title ?? '—', 28) }}</td>
+                    <td class="table-td hidden md:table-cell whitespace-nowrap text-muted">{{ \Illuminate\Support\Str::limit($doc->project?->title ?? 'N/A', 28) }}</td>
                     <td class="table-td hidden sm:table-cell whitespace-nowrap text-muted">{{ $doc->file_size_formatted }}</td>
                     <td class="table-td hidden lg:table-cell whitespace-nowrap text-muted">{{ $doc->created_at->format('M j, Y') }}</td>
                     <td class="table-td text-right whitespace-nowrap">

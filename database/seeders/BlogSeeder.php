@@ -28,7 +28,7 @@ class BlogSeeder extends Seeder
         $posts = [
             [
                 'title'    => '5 Reasons Every Business Needs a Professional Website in 2024',
-                'excerpt'  => 'In today\'s digital age, a professional website is not just a luxury — it\'s a necessity for business growth.',
+                'excerpt'  => 'In today\'s digital age, a professional website is not just a luxury. It\'s a necessity for business growth.',
                 'content'  => "# 5 Reasons Every Business Needs a Professional Website\n\nIn 2024, having a professional website is as essential as having a business card was in the 1990s. Here's why:\n\n## 1. First Impressions Matter\nYour website is often the first interaction potential customers have with your brand. A professional, well-designed site builds trust immediately.\n\n## 2. 24/7 Availability\nUnlike a physical store, your website works around the clock, allowing customers to learn about your services and make inquiries at any time.\n\n## 3. Reach a Wider Audience\nWith over 22 million internet users in Kenya alone, a website helps you reach customers you'd never meet in person.\n\n## 4. Compete with Larger Businesses\nA well-built website levels the playing field, allowing small businesses to compete with larger corporations.\n\n## 5. Data and Analytics\nWebsites provide valuable insights about your customers' behavior, helping you make informed business decisions.",
                 'category' => 'Business',
                 'tags'     => ['website', 'business', 'digital'],

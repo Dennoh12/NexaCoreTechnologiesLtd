@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Messages — ' . $client->name)
+@section('title', 'Messages | ' . $client->name)
 @section('page-title', 'Messages')
 
 @section('content')

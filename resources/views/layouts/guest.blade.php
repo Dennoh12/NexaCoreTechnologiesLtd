@@ -11,7 +11,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#0F172A">
-    <title>{{ $pageTitle }} — NexaCore Technologies Ltd</title>
+    <title>{{ $pageTitle }} | NexaCore Technologies Ltd</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -32,7 +32,7 @@
         <div class="relative max-w-md">
             <span class="eyebrow text-sky-400">Client Portal</span>
             <h2 class="mt-4 text-3xl xl:text-4xl font-bold tracking-tight leading-tight">Everything about your project, in one place.</h2>
-            <p class="mt-4 text-slate-300 leading-relaxed">Track progress and milestones, chat with our team, download documents and pay invoices with M-Pesa — any time, from any device.</p>
+            <p class="mt-4 text-slate-300 leading-relaxed">Track progress and milestones, chat with our team, download documents and pay invoices with M-Pesa, any time, from any device.</p>
             <ul class="mt-8 space-y-3 text-sm text-slate-200">
                 @foreach(['Live project progress & milestones', 'Direct messaging with your project team', 'Secure documents and instant M-Pesa payments'] as $point)
                 <li class="flex items-center gap-3">

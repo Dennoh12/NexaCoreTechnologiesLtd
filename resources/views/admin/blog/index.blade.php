@@ -34,7 +34,7 @@
                         <p class="font-medium text-dark text-sm">{{ $post->title }}</p>
                         <p class="text-xs text-muted">{{ Str::limit($post->excerpt, 60) }}</p>
                     </td>
-                    <td class="table-td text-sm text-muted">{{ $post->category?->name ?? '—' }}</td>
+                    <td class="table-td text-sm text-muted">{{ $post->category?->name ?? 'N/A' }}</td>
                     <td class="table-td">
                         @if($post->status === 'published')
                         <span class="badge-green">Published</span>
@@ -42,7 +42,7 @@
                         <span class="badge-yellow">Draft</span>
                         @endif
                     </td>
-                    <td class="table-td text-xs text-muted">{{ $post->published_at ? $post->published_at->format('d M Y') : '—' }}</td>
+                    <td class="table-td text-xs text-muted">{{ $post->published_at ? $post->published_at->format('d M Y') : 'N/A' }}</td>
                     <td class="table-td">
                         <div class="flex items-center gap-2">
                             <a href="{{ route('admin.blog.edit', $post) }}" class="text-primary text-xs font-medium">Edit</a>
