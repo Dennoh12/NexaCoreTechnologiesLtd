@@ -170,42 +170,72 @@
 
 {{-- ───────── Why choose us ───────── --}}
 <section class="section bg-white">
-    <div class="container-site grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <div>
-            <span class="eyebrow">Why NexaCore</span>
-            <h2 class="section-title mt-3">A technology partner, not just a vendor</h2>
-            <p class="section-subtitle">We stay with you after launch — measuring results, improving and supporting your team as you grow.</p>
+    <div class="container-site">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            {{-- Left: pitch + feature cards --}}
+            <div class="lg:col-span-7">
+                <span class="eyebrow">Why NexaCore</span>
+                <h2 class="section-title mt-3">A technology partner, not just a vendor</h2>
+                <p class="section-subtitle">We stay with you after launch — measuring results, improving and supporting your team as you grow.</p>
 
-            <div class="mt-10 grid sm:grid-cols-2 gap-6">
-                @foreach([
-                    ['M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z', 'Fast delivery', 'Agile sprints and weekly demos keep projects moving without cutting corners.', 'bg-blue-50 text-blue-600'],
-                    ['M16.712 4.33a9.027 9.027 0 011.652 1.306c.51.51.944 1.064 1.306 1.652M16.712 4.33l-3.448 4.138m3.448-4.138a9.014 9.014 0 00-9.424 0M19.67 7.288l-4.138 3.448m4.138-3.448a9.014 9.014 0 010 9.424m-4.138-5.976a3.736 3.736 0 00-.88-1.388 3.737 3.737 0 00-1.388-.88m2.268 2.268a3.765 3.765 0 010 2.528m-2.268-4.796a3.765 3.765 0 00-2.528 0m4.796 4.796c-.181.506-.475.982-.88 1.388a3.736 3.736 0 01-1.388.88m2.268-2.268l4.138 3.448m0 0a9.027 9.027 0 01-1.306 1.652c-.51.51-1.064.944-1.652 1.306m0 0l-3.448-4.138m3.448 4.138a9.014 9.014 0 01-9.424 0m5.976-4.138a3.765 3.765 0 01-2.528 0m0 0a3.736 3.736 0 01-1.388-.88 3.737 3.737 0 01-.88-1.388m2.268 2.268L7.288 19.67m0 0a9.024 9.024 0 01-1.652-1.306 9.027 9.027 0 01-1.306-1.652m0 0l4.138-3.448M4.33 16.712a9.014 9.014 0 010-9.424m4.138 5.976a3.765 3.765 0 010-2.528m0 0c.181-.506.475-.982.88-1.388a3.736 3.736 0 011.388-.88m-2.268 2.268L4.33 7.288m6.406 1.18L7.288 4.33m0 0a9.024 9.024 0 00-1.652 1.306A9.025 9.025 0 004.33 7.288', '24/7 support', 'A real team on call around the clock to keep your systems running.', 'bg-emerald-50 text-emerald-600'],
-                    ['M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'Transparent pricing', 'Enterprise-grade work at SME-friendly prices, with clear quotes and no surprises.', 'bg-amber-50 text-amber-600'],
-                    ['M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5', 'Expert team', 'Certified engineers across web, mobile, cloud and infrastructure.', 'bg-violet-50 text-violet-600'],
-                ] as [$icon, $title, $desc, $color])
-                <div>
-                    <span class="w-11 h-11 rounded-xl {{ $color }} flex items-center justify-center">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icon }}"/></svg>
-                    </span>
-                    <h3 class="mt-4 font-semibold text-dark">{{ $title }}</h3>
-                    <p class="mt-1.5 text-sm text-muted leading-relaxed">{{ $desc }}</p>
+                <div class="mt-10 grid sm:grid-cols-2 gap-4 sm:gap-5">
+                    @foreach([
+                    ['M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z', 'Fast delivery', 'Agile sprints and weekly demos keep projects moving without cutting corners.'],
+                    ['M16.712 4.33a9.027 9.027 0 011.652 1.306c.51.51.944 1.064 1.306 1.652M16.712 4.33l-3.448 4.138m3.448-4.138a9.014 9.014 0 00-9.424 0M19.67 7.288l-4.138 3.448m4.138-3.448a9.014 9.014 0 010 9.424m-4.138-5.976a3.736 3.736 0 00-.88-1.388 3.737 3.737 0 00-1.388-.88m2.268 2.268a3.765 3.765 0 010 2.528m-2.268-4.796a3.765 3.765 0 00-2.528 0m4.796 4.796c-.181.506-.475.982-.88 1.388a3.736 3.736 0 01-1.388.88m2.268-2.268l4.138 3.448m0 0a9.027 9.027 0 01-1.306 1.652c-.51.51-1.064.944-1.652 1.306m0 0l-3.448-4.138m3.448 4.138a9.014 9.014 0 01-9.424 0m5.976-4.138a3.765 3.765 0 01-2.528 0m0 0a3.736 3.736 0 01-1.388-.88 3.737 3.737 0 01-.88-1.388m2.268 2.268L7.288 19.67m0 0a9.024 9.024 0 01-1.652-1.306 9.027 9.027 0 01-1.306-1.652m0 0l4.138-3.448M4.33 16.712a9.014 9.014 0 010-9.424m4.138 5.976a3.765 3.765 0 010-2.528m0 0c.181-.506.475-.982.88-1.388a3.736 3.736 0 011.388-.88m-2.268 2.268L4.33 7.288m6.406 1.18L7.288 4.33m0 0a9.024 9.024 0 00-1.652 1.306A9.025 9.025 0 004.33 7.288', '24/7 support', 'A real team on call around the clock to keep your systems running.'],
+                    ['M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'Transparent pricing', 'Enterprise-grade work at SME-friendly prices, with clear quotes and no surprises.'],
+                    ['M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5', 'Expert team', 'Certified engineers across web, mobile, cloud and infrastructure.']
+                    ] as $i => [$icon, $title, $desc])
+                    <div class="group relative rounded-2xl border border-slate-200 bg-white p-6 hover-lift hover:border-primary/30">
+                        <div class="flex items-start justify-between">
+                            <span class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center transition duration-300 group-hover:bg-primary group-hover:text-white">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $icon }}"/></svg>
+                            </span>
+                            <span class="text-sm font-semibold text-slate-300">0{{ $i + 1 }}</span>
+                        </div>
+                        <h3 class="mt-5 text-lg font-semibold text-dark">{{ $title }}</h3>
+                        <p class="mt-2 text-sm text-muted leading-relaxed">{{ $desc }}</p>
+                    </div>
+                    @endforeach
                 </div>
-                @endforeach
             </div>
-        </div>
 
-        <div class="grid grid-cols-2 gap-4 sm:gap-5">
-            @foreach([
-                [$plus($stats['projects']), 'Projects completed', 'from-primary to-blue-500'],
-                [$plus($stats['clients']), 'Happy clients', 'from-indigo-600 to-violet-500'],
-                [$plus($stats['experience']), 'Years of experience', 'from-slate-800 to-slate-700'],
-                [$plus($stats['technologies']), 'Technologies mastered', 'from-emerald-600 to-teal-500'],
-            ] as $i => [$value, $label, $gradient])
-            <div class="rounded-3xl bg-gradient-to-br {{ $gradient }} text-white p-6 sm:p-8 min-h-[150px] sm:min-h-[180px] flex flex-col justify-between shadow-lg {{ $i % 2 ? 'sm:translate-y-8' : '' }}">
-                <p class="text-4xl sm:text-5xl font-extrabold tracking-tight">{{ $value }}</p>
-                <p class="text-sm sm:text-base text-white/80 font-medium">{{ $label }}</p>
+            {{-- Right: results panel --}}
+            <div class="lg:col-span-5">
+                <div class="relative h-full overflow-hidden rounded-3xl bg-dark text-white p-8 sm:p-10 flex flex-col shadow-2xl">
+                    <div class="pointer-events-none absolute -top-16 -right-16 w-64 h-64 rounded-full bg-primary/40 blur-3xl"></div>
+
+                    <div class="relative">
+                        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-blue-100">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Our track record
+                        </span>
+                        <h3 class="mt-5 text-2xl sm:text-3xl font-bold tracking-tight">Results that speak for themselves</h3>
+                    </div>
+
+                    <dl class="relative mt-8 grid grid-cols-2 gap-0.5 overflow-hidden rounded-2xl bg-white/15">
+                        @foreach([
+                            [$plus($stats['projects']), 'Projects completed'],
+                            [$plus($stats['clients']), 'Happy clients'],
+                            [$plus($stats['experience']), 'Years of experience'],
+                            [$plus($stats['technologies']), 'Technologies mastered'],
+                        ] as [$value, $label])
+                        <div class="bg-dark p-5 sm:p-6">
+                            <dd class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">{{ $value }}</dd>
+                            <dt class="mt-1 text-sm text-slate-400">{{ $label }}</dt>
+                        </div>
+                        @endforeach
+                    </dl>
+
+                    <div class="h-8 shrink-0"></div>
+                    <div class="relative mt-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-sm text-slate-300">Ready to build something great?</p>
+                        <a href="{{ route('quote') }}" class="btn-primary">
+                            Get a free quote
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-            @endforeach
         </div>
     </div>
 </section>

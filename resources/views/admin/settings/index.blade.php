@@ -8,7 +8,7 @@
 <div class="max-w-3xl" x-data="{ tab: 'general' }">
     {{-- Tab Nav --}}
     <div class="flex border-b border-slate-200 mb-6 gap-1 overflow-x-auto [scrollbar-width:none]">
-        @foreach(['general' => 'General', 'contact' => 'Contact', 'social' => 'Social Media', 'email' => 'Email', 'payments' => 'Payments'] as $key => $label)
+        @foreach(['general' => 'General', 'contact' => 'Contact', 'social' => 'Social Media', 'homepage' => 'Homepage', 'email' => 'Email', 'payments' => 'Payments'] as $key => $label)
         <button type="button" x-on:click="tab = '{{ $key }}'"
                 class="shrink-0 whitespace-nowrap px-4 py-2 text-sm font-medium rounded-t-lg transition-colors"
                 :class="tab === '{{ $key }}' ? 'text-primary border-b-2 border-primary' : 'text-muted hover:text-dark'">
@@ -108,6 +108,25 @@
             <div>
                 <label class="label">Invoice Email Footer</label>
                 <textarea name="invoice_footer" rows="3" class="input resize-none" placeholder="Payment instructions, bank details...">{{ old('invoice_footer', Setting::get('invoice_footer')) }}</textarea>
+            </div>
+        </div>
+
+        {{-- Homepage --}}
+        <div x-show="tab === 'homepage'" class="card space-y-4" x-cloak>
+            <h3 class="font-semibold text-dark mb-2">Homepage Statistics</h3>
+            <p class="text-sm text-muted">These numbers appear in the home page hero and the "Why NexaCore" results panel, and on the About page. Example: 150+</p>
+            <div class="grid sm:grid-cols-2 gap-4">
+                @foreach([
+                    'stat_projects'     => ['Projects completed', '150+'],
+                    'stat_clients'      => ['Happy clients', '80+'],
+                    'stat_experience'   => ['Years of experience', '5+'],
+                    'stat_technologies' => ['Technologies mastered', '30+'],
+                ] as $key => [$label, $default])
+                <div>
+                    <label class="label">{{ $label }}</label>
+                    <input type="text" name="{{ $key }}" value="{{ old($key, Setting::get($key, $default)) }}" class="input" maxlength="10" placeholder="{{ $default }}">
+                </div>
+                @endforeach
             </div>
         </div>
 

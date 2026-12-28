@@ -23,6 +23,7 @@ class SettingController extends Controller
             'social_youtube', 'social_github',
             'mail_from_name', 'mail_from_address', 'invoice_footer',
             'mpesa_shortcode_display', 'default_tax_rate', 'payment_terms_days',
+            'stat_projects', 'stat_clients', 'stat_experience', 'stat_technologies',
         ];
 
         foreach ($allowed as $key) {
