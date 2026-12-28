@@ -73,9 +73,11 @@
     .nx-tech-track { display: flex; flex-shrink: 0; align-items: center; gap: 3rem; padding-right: 3rem; margin: 0; list-style: none;
                      animation: nxMarquee 50s linear infinite; }
     .nx-tech-viewport:hover .nx-tech-track { animation-play-state: paused; }
-    .nx-tech-item { display: flex; align-items: center; gap: .6rem; white-space: nowrap; color: #94a3b8;
-                    font-size: .95rem; font-weight: 600; transition: color .25s; }
-    .nx-tech-item:hover { color: #1D4ED8; }
+    .nx-tech-item { display: flex; align-items: center; gap: .6rem; white-space: nowrap; color: #475569;
+                    font-size: .95rem; font-weight: 600; transition: color .25s, transform .25s; }
+    .nx-tech-item svg { color: var(--brand, #1D4ED8); flex-shrink: 0; transition: transform .25s; }
+    .nx-tech-item:hover { color: var(--brand, #1D4ED8); }
+    .nx-tech-item:hover svg { transform: scale(1.12); }
 
     @keyframes nxProgress { to { transform: scaleX(1); } }
     @keyframes nxMarquee  { to { transform: translateX(-100%); } }
