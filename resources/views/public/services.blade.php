@@ -50,7 +50,7 @@
                     <div class="lg:col-span-7">
                         <div class="flex items-center gap-4">
                             <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-sky-500 text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-primary/20">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $service->icon ?: 'M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z' }}"/></svg>
+                                <x-service-icon :title="$service->title" class="w-7 h-7" />
                             </span>
                             <div class="min-w-0">
                                 <span class="text-xs font-semibold text-muted">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
