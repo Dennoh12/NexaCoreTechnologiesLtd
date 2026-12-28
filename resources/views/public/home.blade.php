@@ -131,6 +131,76 @@
     </div>
 </section>
 
+{{-- ───────── Featured work ───────── --}}
+@if($portfolio->count() > 0)
+<section class="section bg-background">
+    <div class="container-site">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div class="max-w-2xl">
+                <span class="eyebrow">Our work</span>
+                <h2 class="section-title mt-3">Featured projects</h2>
+                <p class="section-subtitle">A glimpse of what we've built for businesses like yours.</p>
+            </div>
+            <a href="{{ route('portfolio') }}" class="btn-secondary self-start md:self-auto">View portfolio</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($portfolio as $item)
+            <a href="{{ route('portfolio.show', $item->id) }}" class="group card-flush hover-lift flex flex-col {{ $loop->last && $loop->count === 3 ? 'sm:col-span-2 lg:col-span-1' : '' }}">
+                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <img src="{{ $item->thumbnail_url }}" alt="{{ $item->title }}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/1D4ED8/white?text={{ urlencode($item->title) }}'">
+                </div>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                    <span class="badge-blue self-start">{{ $item->category }}</span>
+                    <h3 class="mt-3 text-lg font-semibold text-dark group-hover:text-primary transition-colors">{{ $item->title }}</h3>
+                    <p class="mt-1.5 text-sm text-muted line-clamp-2">{{ $item->description }}</p>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- ───────── Blog ───────── --}}
+@if($blogPosts->count() > 0)
+<section class="section bg-white">
+    <div class="container-site">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div class="max-w-2xl">
+                <span class="eyebrow">Latest insights</span>
+                <h2 class="section-title mt-3">From our blog</h2>
+                <p class="section-subtitle">Tech tips, industry news and company updates.</p>
+            </div>
+            <a href="{{ route('blog') }}" class="btn-secondary self-start md:self-auto">Read the blog</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($blogPosts as $post)
+            <article class="group card-flush hover-lift flex flex-col relative {{ $loop->last && $loop->count === 3 ? 'sm:col-span-2 lg:col-span-1' : '' }}">
+                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+                    <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                         onerror="this.src='https://placehold.co/800x500/1D4ED8/white?text=Blog'">
+                </div>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                    <div class="flex items-center gap-3 text-xs text-muted">
+                        @if($post->category)<span class="badge-blue">{{ $post->category->name }}</span>@endif
+                        <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('M j, Y') }}</time>
+                    </div>
+                    <h3 class="mt-3 text-lg font-semibold text-dark leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                        <a href="{{ route('blog.show', $post->slug) }}" class="after:absolute after:inset-0">{{ $post->title }}</a>
+                    </h3>
+                    <p class="mt-2 text-sm text-muted line-clamp-2 flex-1">{{ $post->excerpt }}</p>
+                    <p class="mt-4 text-xs font-medium text-slate-500">By {{ $post->author->name }}</p>
+                </div>
+            </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- ───────── Services ───────── --}}
 <section class="section bg-background">
     <div class="container-site">
@@ -246,40 +316,8 @@
     </div>
 </section>
 
-{{-- ───────── Featured work ───────── --}}
-@if($portfolio->count() > 0)
-<section class="section bg-background">
-    <div class="container-site">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <div class="max-w-2xl">
-                <span class="eyebrow">Our work</span>
-                <h2 class="section-title mt-3">Featured projects</h2>
-                <p class="section-subtitle">A glimpse of what we've built for businesses like yours.</p>
-            </div>
-            <a href="{{ route('portfolio') }}" class="btn-secondary self-start md:self-auto">View portfolio</a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            @foreach($portfolio as $item)
-            <a href="{{ route('portfolio.show', $item->id) }}" class="group card-flush hover-lift flex flex-col {{ $loop->last && $loop->count === 3 ? 'sm:col-span-2 lg:col-span-1' : '' }}">
-                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
-                    <img src="{{ $item->thumbnail_url }}" alt="{{ $item->title }}" loading="lazy"
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                         onerror="this.src='https://placehold.co/800x500/1D4ED8/white?text={{ urlencode($item->title) }}'">
-                </div>
-                <div class="p-5 sm:p-6 flex-1 flex flex-col">
-                    <span class="badge-blue self-start">{{ $item->category }}</span>
-                    <h3 class="mt-3 text-lg font-semibold text-dark group-hover:text-primary transition-colors">{{ $item->title }}</h3>
-                    <p class="mt-1.5 text-sm text-muted line-clamp-2">{{ $item->description }}</p>
-                </div>
-            </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
-
 {{-- ───────── Testimonials ───────── --}}
-<section class="section bg-white">
+<section class="section bg-background">
     <div class="container-site">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="eyebrow">Client stories</span>
@@ -311,42 +349,5 @@
     </div>
 </section>
 
-{{-- ───────── Blog ───────── --}}
-@if($blogPosts->count() > 0)
-<section class="section bg-background">
-    <div class="container-site">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <div class="max-w-2xl">
-                <span class="eyebrow">Latest insights</span>
-                <h2 class="section-title mt-3">From our blog</h2>
-                <p class="section-subtitle">Tech tips, industry news and company updates.</p>
-            </div>
-            <a href="{{ route('blog') }}" class="btn-secondary self-start md:self-auto">Read the blog</a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            @foreach($blogPosts as $post)
-            <article class="group card-flush hover-lift flex flex-col relative {{ $loop->last && $loop->count === 3 ? 'sm:col-span-2 lg:col-span-1' : '' }}">
-                <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
-                    <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}" loading="lazy"
-                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                         onerror="this.src='https://placehold.co/800x500/1D4ED8/white?text=Blog'">
-                </div>
-                <div class="p-5 sm:p-6 flex-1 flex flex-col">
-                    <div class="flex items-center gap-3 text-xs text-muted">
-                        @if($post->category)<span class="badge-blue">{{ $post->category->name }}</span>@endif
-                        <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('M j, Y') }}</time>
-                    </div>
-                    <h3 class="mt-3 text-lg font-semibold text-dark leading-snug line-clamp-2 group-hover:text-primary transition-colors">
-                        <a href="{{ route('blog.show', $post->slug) }}" class="after:absolute after:inset-0">{{ $post->title }}</a>
-                    </h3>
-                    <p class="mt-2 text-sm text-muted line-clamp-2 flex-1">{{ $post->excerpt }}</p>
-                    <p class="mt-4 text-xs font-medium text-slate-500">By {{ $post->author->name }}</p>
-                </div>
-            </article>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
 
 @endsection
