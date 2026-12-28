@@ -88,7 +88,7 @@
 
 {{-- Team --}}
 @if($team->count() > 0)
-<section class="section bg-white">
+<section id="team" class="section bg-white scroll-mt-24">
     <div class="container-site">
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="eyebrow">The people behind NexaCore</span>
@@ -98,16 +98,20 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($team as $member)
             <div class="group card text-center hover-lift">
-                <div class="relative w-28 h-28 mx-auto">
+                <a href="{{ route('team.show', $member) }}" class="block relative w-28 h-28 mx-auto" aria-label="View {{ $member->name }}'s profile">
                     <div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-sky-400 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" loading="lazy"
                          class="relative w-28 h-28 rounded-full object-cover p-1 bg-white ring-1 ring-slate-200 group-hover:ring-0 transition">
-                </div>
-                <h3 class="mt-5 font-semibold text-dark">{{ $member->name }}</h3>
+                </a>
+                <h3 class="mt-5 font-semibold text-dark"><a href="{{ route('team.show', $member) }}" class="hover:text-primary transition-colors">{{ $member->name }}</a></h3>
                 <p class="text-sm text-primary font-medium">{{ $member->role }}</p>
                 @if($member->bio)
                 <p class="mt-3 text-sm text-muted line-clamp-3">{{ $member->bio }}</p>
                 @endif
+                <a href="{{ route('team.show', $member) }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                    View full profile
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </a>
                 @if(!empty($member->social_links['linkedin']) || !empty($member->social_links['twitter']))
                 <div class="flex justify-center gap-2 mt-4">
                     @if(!empty($member->social_links['linkedin']))

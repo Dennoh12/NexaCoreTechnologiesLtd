@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\PortfolioItem;
+use App\Models\TeamMember;
 use Illuminate\Support\Facades\Cache;
 
 class SitemapController extends Controller
@@ -36,6 +37,14 @@ class SitemapController extends Controller
                     'lastmod'  => $item->updated_at?->toAtomString(),
                     'priority' => '0.5',
                     'image'    => $item->thumbnail ? $item->thumbnail_url : null,
+                ]));
+
+            TeamMember::whereNotNull('slug')->orderBy('order')->get(['slug', 'photo', 'name', 'updated_at'])
+                ->each(fn ($member) => $urls->push([
+                    'loc'      => route('team.show', $member->slug),
+                    'lastmod'  => $member->updated_at?->toAtomString(),
+                    'priority' => '0.4',
+                    'image'    => $member->photo ? $member->photo_url : null,
                 ]));
 
             return view('sitemap', ['urls' => $urls])->render();

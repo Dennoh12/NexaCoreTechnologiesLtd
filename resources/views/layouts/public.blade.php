@@ -16,7 +16,7 @@
         $robots = trim($__env->yieldContent('robots')) ?: 'index, follow, max-image-preview:large, max-snippet:-1';
         $customOgImage = trim($__env->yieldContent('og_image'));
         // ?v=<mtime> makes WhatsApp/Facebook/LinkedIn fetch a fresh copy whenever the image file changes.
-        $ogImage = $customOgImage ?: asset('images/og-default.png') . '?v=' . @filemtime(public_path('images/og-default.png'));
+        $ogImage = $customOgImage ?: asset('images/og-share-v2.jpg');
         $ogType = trim($__env->yieldContent('og_type')) ?: 'website';
 
         $sameAs = array_values(array_filter([$setting('social_facebook'), $setting('social_twitter'), $setting('social_linkedin'), $setting('social_instagram')]));
@@ -30,7 +30,7 @@
                     'name' => $siteName,
                     'url' => url('/'),
                     'logo' => asset('images/nexacore-logo-square.png'),
-                    'image' => asset('images/og-default.png'),
+                    'image' => asset('images/og-share-v2.jpg'),
                     'description' => $setting('about_short') ?: $metaDescription,
                     'slogan' => $setting('tagline') ?: null,
                     'email' => $setting('contact_email') ?: null,
@@ -68,7 +68,7 @@
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ $ogImage }}">
-    @unless($customOgImage)<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">@endunless
+    @unless($customOgImage)<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">@endunless
     <meta property="og:image:alt" content="{{ $pageTitle && $pageTitle !== 'Home' ? $pageTitle : $siteName }}">
     @stack('meta')
     <meta name="twitter:card" content="summary_large_image">

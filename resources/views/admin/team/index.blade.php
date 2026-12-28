@@ -20,6 +20,7 @@
         <p class="text-sm text-primary">{{ $member->role }}</p>
         <div class="flex items-center justify-center gap-3 mt-3">
             <a href="{{ route('admin.team.edit', $member) }}" class="text-primary text-xs font-medium hover:underline">Edit</a>
+            <a href="{{ route('team.show', $member) }}" target="_blank" class="text-xs text-muted hover:text-primary">View page</a>
             <form method="POST" action="{{ route('admin.team.destroy', $member) }}" class="inline">
                 @csrf @method('DELETE')
                 <button type="submit" class="text-xs text-red-500 hover:text-red-700" data-confirm="Remove this team member?">Remove</button>
