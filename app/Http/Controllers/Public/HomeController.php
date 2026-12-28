@@ -14,7 +14,7 @@ class HomeController extends Controller
     public function index()
     {
         $services   = Service::where('is_active', true)->orderBy('order')->take(10)->get();
-        $portfolio  = PortfolioItem::where('is_featured', true)->latest()->take(3)->get();
+        $portfolio  = PortfolioItem::orderByDesc('is_featured')->latest()->take(6)->get();
         $blogPosts  = BlogPost::where('status', 'published')
             ->with(['author', 'category'])
             ->latest('published_at')
