@@ -44,12 +44,14 @@
         @endif
 
         <div class="space-y-6">
+            @php $tones = require resource_path('data/service-tones.php'); @endphp
             @forelse($services as $service)
-            <article id="service-{{ $service->id }}" class="card lg:p-10 scroll-mt-24 hover:border-primary/30 transition-colors">
+            @php [$tone, $toneSoft, $toneDeep] = $tones[$loop->index % count($tones)]; @endphp
+            <article id="service-{{ $service->id }}" class="card relative overflow-hidden lg:p-10 scroll-mt-24 transition-colors" style="border-top: 3px solid {{ $tone }}">
                 <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
                     <div class="lg:col-span-7">
                         <div class="flex items-center gap-4">
-                            <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-sky-500 text-white flex items-center justify-center flex-shrink-0 shadow-lg shadow-primary/20">
+                            <span class="w-14 h-14 rounded-2xl text-white flex items-center justify-center flex-shrink-0" style="background: linear-gradient(145deg, {{ $tone }}, {{ $toneDeep }}); box-shadow: 0 12px 24px -12px {{ $tone }}">
                                 <x-service-icon :title="$service->title" class="w-7 h-7" />
                             </span>
                             <div class="min-w-0">
@@ -59,13 +61,13 @@
                         </div>
                         <p class="mt-5 text-muted leading-relaxed">{{ $service->description }}</p>
                     </div>
-                    <div class="lg:col-span-5 flex flex-col rounded-2xl bg-slate-50 ring-1 ring-slate-100 p-5 sm:p-6">
+                    <div class="lg:col-span-5 flex flex-col rounded-2xl p-5 sm:p-6" style="background: {{ $toneSoft }}; box-shadow: inset 0 0 0 1px {{ $tone }}1f">
                         @if($service->features && count($service->features) > 0)
                         <h3 class="text-sm font-semibold text-dark">What's included</h3>
                         <ul class="mt-4 grid sm:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-2.5 mb-6">
                             @foreach($service->features as $feature)
                             <li class="flex items-start gap-2.5 text-sm text-slate-600">
-                                <span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                                <span class="mt-0.5 w-4 h-4 rounded-full text-white flex items-center justify-center flex-shrink-0" style="background: {{ $tone }}">
                                     <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                                 </span>
                                 {{ $feature }}

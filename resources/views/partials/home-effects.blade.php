@@ -82,6 +82,76 @@
         .nx-tech-item:hover svg { transform: scale(1.12); }
     }
 
+    /* ── Services: hover explorer (lg+) and coloured cards (below lg) ── */
+    .nx-sx { display: none; }
+    .nx-sc-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .nx-sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+    @media (min-width: 1024px) {
+        .nx-sx { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: stretch; }
+        .nx-sc-grid { display: none; }
+    }
+    .nx-sx-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .nx-sx-row { position: relative; display: flex; align-items: center; gap: 1rem; padding: 1.05rem 1.25rem; border-radius: 1rem;
+                 border: 1px solid #e2e8f0; background: #fff; color: #0f172a; overflow: hidden;
+                 transition: background .3s, border-color .3s, box-shadow .3s, transform .3s; }
+    .nx-sx-row::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; border-radius: 3px;
+                         background: var(--tone); transform: scaleY(0); transition: transform .3s; }
+    .nx-sx-num { font-size: .75rem; font-weight: 700; color: #cbd5e1; width: 1.4rem; transition: color .3s; }
+    .nx-sx-ico { width: 2.5rem; height: 2.5rem; border-radius: .75rem; display: grid; place-items: center; flex-shrink: 0;
+                 background: var(--tone-soft); color: var(--tone); transition: background .3s, color .3s; }
+    .nx-sx-title { flex: 1; font-weight: 600; font-size: 1rem; letter-spacing: -.01em; }
+    .nx-sx-arrow { color: #cbd5e1; transition: color .3s, transform .3s; }
+    .nx-sx-row.is-active { background: var(--tone-soft); border-color: color-mix(in srgb, var(--tone) 30%, transparent);
+                           box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--tone) 35%, transparent); transform: translateX(4px); }
+    .nx-sx-row.is-active::before { transform: scaleY(1); }
+    .nx-sx-row.is-active .nx-sx-num { color: var(--tone); }
+    .nx-sx-row.is-active .nx-sx-ico { background: var(--tone); color: #fff; }
+    .nx-sx-row.is-active .nx-sx-arrow { color: var(--tone); transform: translateX(3px); }
+    .nx-sx-row:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+
+    .nx-sx-stage { display: grid; }
+    .nx-sx-panel { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 1.5rem; padding: 2.5rem;
+                   color: #fff; display: flex; flex-direction: column;
+                   background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tone) 55%, #fff 0%) 0%, transparent 60%),
+                               linear-gradient(145deg, var(--tone) 0%, var(--tone-deep) 100%);
+                   box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--tone) 70%, transparent);
+                   opacity: 0; transform: translateY(14px) scale(.985); visibility: hidden;
+                   transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1), visibility 0s .45s; }
+    .nx-sx-panel.is-active { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+    .nx-sx-big { width: 4.25rem; height: 4.25rem; border-radius: 1.25rem; display: grid; place-items: center;
+                 background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+    .nx-sx-tag { margin-top: 1.75rem; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+    .nx-sx-h { margin-top: .5rem; font-size: 1.85rem; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; }
+    .nx-sx-p { margin-top: .9rem; color: rgba(255,255,255,.85); line-height: 1.65; max-width: 34rem; }
+    .nx-sx-feats { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.25rem; }
+    .nx-sx-feats li { display: flex; align-items: flex-start; gap: .5rem; font-size: .9rem; color: rgba(255,255,255,.92); }
+    .nx-sx-feats svg { flex-shrink: 0; margin-top: .2rem; padding: 2px; border-radius: 999px; background: rgba(255,255,255,.2); width: 18px; height: 18px; }
+    .nx-sx-more { margin-top: auto; padding-top: 1.75rem; display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .95rem; }
+    .nx-sx-orb { position: absolute; right: -5rem; bottom: -5rem; width: 16rem; height: 16rem; border-radius: 999px; pointer-events: none;
+                 border: 1px solid rgba(255,255,255,.18); box-shadow: 0 0 0 2.5rem rgba(255,255,255,.04), 0 0 0 5rem rgba(255,255,255,.03); }
+
+    .nx-sc { position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: 1.25rem; overflow: hidden;
+             background: #fff; border: 1px solid #e2e8f0; color: #0f172a;
+             transition: border-color .3s, box-shadow .3s, transform .3s; }
+    .nx-sc::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--tone); }
+    .nx-sc::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 8rem; height: 8rem; border-radius: 999px;
+                    background: var(--tone-soft); z-index: 0; transition: transform .4s; }
+    .nx-sc > * { position: relative; z-index: 1; }
+    .nx-sc-top { display: flex; align-items: center; justify-content: space-between; }
+    .nx-sc-ico { width: 3rem; height: 3rem; border-radius: .9rem; display: grid; place-items: center; color: #fff;
+                 background: linear-gradient(145deg, var(--tone), var(--tone-deep));
+                 box-shadow: 0 10px 20px -10px var(--tone); }
+    .nx-sc-num { font-size: .8rem; font-weight: 700; color: var(--tone); opacity: .6; }
+    .nx-sc-h { margin-top: 1.1rem; font-size: 1.075rem; font-weight: 700; letter-spacing: -.01em; }
+    .nx-sc-p { margin-top: .4rem; font-size: .9rem; line-height: 1.6; color: #64748b; flex: 1; }
+    .nx-sc-more { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .875rem; font-weight: 600; color: var(--tone); }
+    .nx-sc:active { transform: scale(.99); }
+    @media (hover: hover) {
+        .nx-sc:hover { border-color: color-mix(in srgb, var(--tone) 35%, transparent); transform: translateY(-3px);
+                       box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--tone) 45%, transparent); }
+        .nx-sc:hover::after { transform: scale(1.35); }
+    }
+
     @keyframes nxProgress { to { transform: scaleX(1); } }
     @keyframes nxMarquee  { to { transform: translateX(-100%); } }
     @keyframes nxPulse    { 70% { box-shadow: 0 0 0 7px rgba(56,189,248,0); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }

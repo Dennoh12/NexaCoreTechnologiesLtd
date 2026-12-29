@@ -214,6 +214,11 @@
 @endif
 
 {{-- ───────── Services ───────── --}}
+@php
+    $tones = require resource_path('data/service-tones.php');
+    $toneOf = fn ($i) => $tones[$i % count($tones)];
+    $toneStyle = fn ($i) => '--tone:' . $toneOf($i)[0] . ';--tone-soft:' . $toneOf($i)[1] . ';--tone-deep:' . $toneOf($i)[2];
+@endphp
 <section class="section bg-background">
     <div class="container-site">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
@@ -228,31 +233,68 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            @forelse($homeServices as $service)
-            <a href="{{ route('services') }}#service-{{ $service->id }}" class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 hover-lift hover:border-primary/30 flex flex-col">
-                <span class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary to-sky-500 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
-                <div class="flex items-start justify-between">
-                    <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-sky-500 text-white flex items-center justify-center shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:scale-105">
-                        <x-service-icon :title="$service->title" class="w-7 h-7" />
+        @if($homeServices->isNotEmpty())
+        {{-- Large screens: hover list with a coloured preview tile --}}
+        <div class="nx-sx" x-data="{ a: 0 }">
+            <ul class="nx-sx-list" role="list">
+                @foreach($homeServices as $service)
+                <li style="{{ $toneStyle($loop->index) }}">
+                    <a href="{{ route('services') }}#service-{{ $service->id }}" class="nx-sx-row"
+                       :class="{ 'is-active': a === {{ $loop->index }} }"
+                       @mouseenter="a = {{ $loop->index }}" @focus="a = {{ $loop->index }}">
+                        <span class="nx-sx-num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="nx-sx-ico"><x-service-icon :title="$service->title" class="w-5 h-5" /></span>
+                        <span class="nx-sx-title">{{ $service->title }}</span>
+                        <svg class="nx-sx-arrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </li>
+                @endforeach
+            </ul>
+
+            <div class="nx-sx-stage" aria-hidden="true">
+                @foreach($homeServices as $service)
+                <div class="nx-sx-panel" style="{{ $toneStyle($loop->index) }}" :class="{ 'is-active': a === {{ $loop->index }} }">
+                    <span class="nx-sx-big"><x-service-icon :title="$service->title" class="w-9 h-9" /></span>
+                    <span class="nx-sx-tag">Service {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <h3 class="nx-sx-h">{{ $service->title }}</h3>
+                    <p class="nx-sx-p">{{ \Illuminate\Support\Str::limit($service->description ?: $service->short_description, 230) }}</p>
+                    @if(!empty($service->features))
+                    <ul class="nx-sx-feats">
+                        @foreach(array_slice($service->features, 0, 4) as $feature)
+                        <li><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>{{ $feature }}</li>
+                        @endforeach
+                    </ul>
+                    @endif
+                    <span class="nx-sx-more">Explore this service
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                     </span>
-                    <span class="text-sm font-semibold text-slate-300">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="nx-sx-orb"></span>
                 </div>
-                <h3 class="mt-6 text-lg font-semibold text-dark">{{ $service->title }}</h3>
-                <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{{ $service->short_description }}</p>
-                <span class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-primary">
-                    Learn more
-                    <span class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
-                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                    </span>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Phones and tablets: coloured cards --}}
+        <div class="nx-sc-grid">
+            @foreach($homeServices as $service)
+            <a href="{{ route('services') }}#service-{{ $service->id }}" class="nx-sc" style="{{ $toneStyle($loop->index) }}">
+                <span class="nx-sc-top">
+                    <span class="nx-sc-ico"><x-service-icon :title="$service->title" class="w-6 h-6" /></span>
+                    <span class="nx-sc-num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                </span>
+                <h3 class="nx-sc-h">{{ $service->title }}</h3>
+                <p class="nx-sc-p">{{ $service->short_description }}</p>
+                <span class="nx-sc-more">Learn more
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </span>
             </a>
-            @empty
-            <div class="sm:col-span-2 lg:col-span-3 empty-state card">
-                <p class="text-muted">Our services will be listed here soon.</p>
-            </div>
-            @endforelse
+            @endforeach
         </div>
+        @else
+        <div class="empty-state card">
+            <p class="text-muted">Our services will be listed here soon.</p>
+        </div>
+        @endif
     </div>
 </section>
 

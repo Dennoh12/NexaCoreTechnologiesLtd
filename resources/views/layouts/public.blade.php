@@ -100,6 +100,8 @@
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] btn-primary">Skip to content</a>
 
+@include('partials.announcement-bar')
+
 {{-- Navbar --}}
 <header x-data="{ open: false, scrolled: false }" x-init="scrolled = window.scrollY > 8"
         @scroll.window="scrolled = window.scrollY > 8" @keydown.escape.window="open = false"
@@ -297,6 +299,7 @@
 
 @include('partials.support-widget')
 
+@include('partials.site-motion')
 @stack('scripts')
 </body>
 </html>
