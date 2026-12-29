@@ -64,36 +64,47 @@
     .nx-pc-stat-title { font-size: .875rem; font-weight: 600; color: #fff; }
     .nx-pc-stat-sub { font-size: .75rem; color: #94a3b8; }
 
-    /* ── Technology marquee ── */
-    .nx-tech { padding: 1.5rem 0 1.75rem; overflow: hidden; }
-    .nx-tech-label { text-align: center; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #94a3b8; margin-bottom: 1.1rem; }
+    /* ── Technology marquee (slim bar under the header) ── */
+    .nx-tech { position: relative; overflow: hidden; padding: .7rem 0;
+               background: linear-gradient(180deg, #f8fafc, #fff);
+               border-top: 1px solid #eef2f7; border-bottom: 1px solid #e2e8f0; }
     .nx-tech-viewport { display: flex; overflow: hidden;
-                        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-                        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .nx-tech-track { display: flex; flex-shrink: 0; align-items: center; gap: 3rem; padding-right: 3rem; margin: 0; list-style: none;
-                     animation: nxMarquee 50s linear infinite; }
-    .nx-tech-viewport:hover .nx-tech-track { animation-play-state: paused; }
-    .nx-tech-item { display: flex; align-items: center; gap: .6rem; white-space: nowrap; color: #475569;
-                    font-size: .95rem; font-weight: 600; transition: color .25s, transform .25s; }
-    .nx-tech-item svg { color: var(--brand, #1D4ED8); flex-shrink: 0; transition: transform .25s; }
-    .nx-tech-item:hover { color: var(--brand, #1D4ED8); }
-    .nx-tech-item:hover svg { transform: scale(1.12); }
+                        -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+                        mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+    .nx-tech-track { display: flex; flex-shrink: 0; align-items: center; gap: 2.75rem; padding-right: 2.75rem; margin: 0; list-style: none;
+                     animation: nxMarquee 50s linear infinite; will-change: transform; }
+    .nx-tech-item { display: flex; align-items: center; gap: .55rem; white-space: nowrap; color: #475569;
+                    font-size: .875rem; font-weight: 600; letter-spacing: -.005em; line-height: 1; transition: color .25s; }
+    .nx-tech-item svg { width: 22px; height: 22px; color: var(--brand, #1D4ED8); flex-shrink: 0; transition: transform .25s; }
+    @media (hover: hover) {
+        .nx-tech-viewport:hover .nx-tech-track { animation-play-state: paused; }
+        .nx-tech-item:hover { color: var(--brand, #1D4ED8); }
+        .nx-tech-item:hover svg { transform: scale(1.12); }
+    }
 
     @keyframes nxProgress { to { transform: scaleX(1); } }
     @keyframes nxMarquee  { to { transform: translateX(-100%); } }
     @keyframes nxPulse    { 70% { box-shadow: 0 0 0 7px rgba(56,189,248,0); } 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0); } }
 
+    @media (max-width: 1023px) {
+        .nx-tech-track { gap: 2.25rem; padding-right: 2.25rem; animation-duration: 42s; }
+    }
     @media (max-width: 640px) {
-        .nx-tech-track { gap: 2rem; padding-right: 2rem; animation-duration: 35s; }
-        .nx-tech-item { font-size: .85rem; }
+        .nx-tech { padding: .55rem 0; }
+        .nx-tech-viewport { -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+                            mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .nx-tech-track { gap: 1.6rem; padding-right: 1.6rem; animation-duration: 34s; }
+        .nx-tech-item { font-size: .78rem; gap: .4rem; }
+        .nx-tech-item svg { width: 18px; height: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
         .nx-pc-slide.is-active .nx-pc-progress { animation: none; }
         .nx-pc-slide, .nx-pc-media img { transition: none; }
         .nx-pc-live { animation: none; }
-        .nx-tech-track { animation: none; flex-wrap: wrap; justify-content: center; flex-shrink: 1; row-gap: 1rem; padding: 0 1rem; }
+        .nx-tech-track { animation: none; padding-left: 1rem; }
         .nx-tech-track[aria-hidden] { display: none; }
-        .nx-tech-viewport { -webkit-mask-image: none; mask-image: none; justify-content: center; }
+        .nx-tech-viewport { overflow-x: auto; scrollbar-width: none; }
+        .nx-tech-viewport::-webkit-scrollbar { display: none; }
     }
 </style>
 @endpush

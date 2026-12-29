@@ -11,6 +11,32 @@
     $homeServices = $services->take(6);
 @endphp
 
+{{-- ───────── Technology marquee ───────── --}}
+@php
+    $techLogos = require resource_path('data/tech-logos.php');
+    $techColors = [
+        'Laravel' => '#FF2D20', 'PHP' => '#777BB4', 'React' => '#149ECA', 'Vue.js' => '#42B883',
+        'Flutter' => '#02569B', 'Android' => '#34A853', 'iOS' => '#111827', 'Node.js' => '#5FA04E',
+        'Python' => '#3776AB', 'MySQL' => '#4479A1', 'PostgreSQL' => '#4169E1', 'Docker' => '#2496ED',
+        'WordPress' => '#21759B', 'Figma' => '#F24E1E', 'Tailwind CSS' => '#06B6D4', 'Google Cloud' => '#4285F4',
+        'Cloudflare' => '#F38020', 'DigitalOcean' => '#0080FF',
+    ];
+@endphp
+<section class="nx-tech" aria-label="Technologies we build with">
+    <div class="nx-tech-viewport">
+        @foreach([false, true] as $copy)
+        <ul class="nx-tech-track" @if($copy) aria-hidden="true" @endif>
+            @foreach($techLogos as [$name, $path])
+            <li class="nx-tech-item" style="--brand: {{ $techColors[$name] ?? '#1D4ED8' }}">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="{{ $path }}"/></svg>
+                <span>{{ $name }}</span>
+            </li>
+            @endforeach
+        </ul>
+        @endforeach
+    </div>
+</section>
+
 {{-- ───────── Hero ───────── --}}
 <section class="relative overflow-hidden bg-[#050d1a] text-white">
     <div class="absolute inset-0 bg-grid opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
@@ -112,33 +138,6 @@
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-{{-- ───────── Technology marquee ───────── --}}
-@php
-    $techLogos = require resource_path('data/tech-logos.php');
-    $techColors = [
-        'Laravel' => '#FF2D20', 'PHP' => '#777BB4', 'React' => '#149ECA', 'Vue.js' => '#42B883',
-        'Flutter' => '#02569B', 'Android' => '#34A853', 'iOS' => '#111827', 'Node.js' => '#5FA04E',
-        'Python' => '#3776AB', 'MySQL' => '#4479A1', 'PostgreSQL' => '#4169E1', 'Docker' => '#2496ED',
-        'WordPress' => '#21759B', 'Figma' => '#F24E1E', 'Tailwind CSS' => '#06B6D4', 'Google Cloud' => '#4285F4',
-        'Cloudflare' => '#F38020', 'DigitalOcean' => '#0080FF',
-    ];
-@endphp
-<section class="nx-tech border-b border-slate-100 bg-white" aria-label="Technologies we build with">
-    <p class="nx-tech-label">Technologies we build with</p>
-    <div class="nx-tech-viewport">
-        @foreach([false, true] as $copy)
-        <ul class="nx-tech-track" @if($copy) aria-hidden="true" @endif>
-            @foreach($techLogos as [$name, $path])
-            <li class="nx-tech-item" style="--brand: {{ $techColors[$name] ?? '#1D4ED8' }}">
-                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="{{ $path }}"/></svg>
-                <span>{{ $name }}</span>
-            </li>
-            @endforeach
-        </ul>
-        @endforeach
     </div>
 </section>
 
